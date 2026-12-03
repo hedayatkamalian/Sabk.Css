@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
+		<LangVersion>latest</LangVersion>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AssemblyName>Sabk.Css</AssemblyName>
+		<RootNamespace>Sabk.Css</RootNamespace>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PackageId>Sabk.Css</PackageId>
+		<Version>1.0.0</Version>
+		<PackageVersion>1.0.0</PackageVersion>
+		<AssemblyVersion>1.0.0</AssemblyVersion>
+		<FileVersion>1.0.0</FileVersion>
+		<Title>Sabk.Css</Title>
+		<Product>Sabk.Css</Product>
+		<AssemblyTitle>Sabk.Css</AssemblyTitle>
+		<Authors>Hedayat Kamalian</Authors>
+		<Company>Hedayat Kamalian</Company>
+		<Copyright>Copyright © Hedayat Kamalian 2024</Copyright>
+		<Description>A small, dependency-free library for building CSS in memory through a strongly-typed, fluent object model and rendering it to text or a .css file.</Description>
+		<PackageTags>css;css-generator;stylesheet;fluent;builder</PackageTags>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageProjectUrl>https://github.com/hedayatkamalian/Sabk.Css</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/hedayatkamalian/Sabk.Css.git</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PublishRepositoryUrl>true</PublishRepositoryUrl>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+		<Deterministic>true</Deterministic>
+		<ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="..\..\README.md" Pack="true" PackagePath="\" />
+	</ItemGroup>
+
+</Project>

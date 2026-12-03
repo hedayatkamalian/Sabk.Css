@@ -1,0 +1,18 @@
+schema: spec-driven
+
+context: |
+  Sabk.Css: a dependency-free .NET class library (netstandard2.0 + net10.0) that builds CSS
+  through a strongly-typed fluent object model. Published on nuget.org as Sabk.Css.
+  Library: src/Sabk.Css; tests: test/Sabk.Css.Tests (xUnit + Shouldly); solution: Sabk.Css.sln.
+  The public API and the exact emitted CSS text are the contract.
+  Read openspec/rules.md before proposing or implementing any change.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours

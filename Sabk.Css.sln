@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.7.34003.232
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Sabk.Css", "src\Sabk.Css\Sabk.Css.csproj", "{B427B9AF-E97E-4E4B-818A-98A090B63F1D}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Sabk.Css.Tests", "test\Sabk.Css.Tests\Sabk.Css.Tests.csproj", "{CA35D0D7-7D3E-462D-B105-651AE87913E8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B427B9AF-E97E-4E4B-818A-98A090B63F1D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B427B9AF-E97E-4E4B-818A-98A090B63F1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B427B9AF-E97E-4E4B-818A-98A090B63F1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B427B9AF-E97E-4E4B-818A-98A090B63F1D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CA35D0D7-7D3E-462D-B105-651AE87913E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CA35D0D7-7D3E-462D-B105-651AE87913E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CA35D0D7-7D3E-462D-B105-651AE87913E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CA35D0D7-7D3E-462D-B105-651AE87913E8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7A00C006-23B0-4A0E-804C-8BD37DFBC44C}
+	EndGlobalSection
+EndGlobal

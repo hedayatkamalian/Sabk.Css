@@ -1,0 +1,10 @@
+﻿namespace Sabk.Css.Values.Functions;
+
+public enum BackgroundImageFunctions
+{
+    url,
+    linear_gradient,
+    repeating_linear_gradient,
+    radial_gradient,
+    conic_gradient
+}
