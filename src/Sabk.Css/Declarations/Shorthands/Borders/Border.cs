@@ -8,9 +8,9 @@ namespace Sabk.Css.Declarations.Shorthands.Borders;
 
 public class Border : ShortHandBase
 {
-    private SimpleValue _styleValue;
-    private WidthMixedValue _widthValue;
-    private ColorMixedValue _colorValue;
+    private SimpleValue? _styleValue;
+    private WidthMixedValue? _widthValue;
+    private ColorMixedValue? _colorValue;
 
     public Border() : base(CssProperties.border)
     {
@@ -48,7 +48,7 @@ public class Border : ShortHandBase
 
     private void MakeStyle()
     {
-        var values = new ValueBase[] { _styleValue, _widthValue, _colorValue };
+        var values = new ValueBase?[] { _styleValue, _widthValue, _colorValue }.OfType<ValueBase>();
         Value = new SimpleValue(JoinValues(values));
     }
 

@@ -51,7 +51,9 @@ public class Declaration : AcceptInitials
 
     public Declaration Clone()
     {
-        return new Declaration(Property).SetValueBase(Value);
+        var clone = new Declaration(Property);
+        clone.Value = Value;
+        return clone;
     }
 
     protected Declaration SetValueBase(string value, bool dashReplace = true)

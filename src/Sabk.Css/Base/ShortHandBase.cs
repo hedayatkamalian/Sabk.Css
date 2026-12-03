@@ -20,9 +20,4 @@ public abstract class ShortHandBase : Declaration
         return string.Join(" ", values.Where(p => !string.IsNullOrEmpty(p)));
     }
 
-    protected string JoinValues(IEnumerable<ValueBase> values)
-    {
-        return string.Join(" ", values.Where(p => p != null && !string.IsNullOrEmpty(p.Value())).Select(p => p.Value()));
-    }
-
 }
