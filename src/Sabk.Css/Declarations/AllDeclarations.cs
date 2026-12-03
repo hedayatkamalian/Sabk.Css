@@ -6,6 +6,7 @@ using Sabk.Css.Declarations.Definitions.Borders.Tops;
 using Sabk.Css.Declarations.Definitions.Color;
 using Sabk.Css.Declarations.Definitions.Display;
 using Sabk.Css.Declarations.Definitions.Flexes;
+using Sabk.Css.Declarations.Definitions.General;
 using Sabk.Css.Declarations.Definitions.Fonts;
 using Sabk.Css.Declarations.Definitions.Lists;
 using Sabk.Css.Declarations.Definitions.Margins;
@@ -73,6 +74,7 @@ namespace Sabk.Css.Declarations
         public static Color Color { get { return new Color(); } }
         public static Content Content { get { return new Content(); } }
         public static CounterIncrement CounterIncrement { get { return new CounterIncrement(); } }
+        public static CustomProperty CustomProperty(string name) { return new CustomProperty(name); }
 
         public static Direction Direction { get { return new Direction(); } }
         public static Display Display { get { return new Display(); } }

@@ -58,8 +58,33 @@ opacity : 0.75;
 | `CssFile` | A file name and an ordered list of rules. `ToString()` renders it; `Save(path)` writes it to `path/FileName`. |
 | `Rule` | One or more selectors plus a list of declarations. |
 | `Selector` | `Selector.Id`, `Selector.Class`, `Selector.Tag`, or `new Selector(name, SelectorType.All)`, with optional pseudo-class, pseudo-element and combinator. |
-| `Declaration` | One CSS property and its value. Get a fresh instance from `AllDeclarations` (for example `AllDeclarations.FontSize`) and call `SetValue(...)`. Every declaration also supports `SetInitial()`, `SetInherit()`, `SetNormal()` and `SetImportant()`. |
-| Values | `NumeralLengthValue` (`12px`, `1.5pt`), `PercentValue` (`50%`), `NumeralValue` (`0.75`), `RgbColorValue` (`#ff000a`), `FontFamilyValue`, `FunctionValue<TEnum>` (`rotate(45deg)`), `SimpleValue` (raw text). |
+| `Declaration` | One CSS property and its value. Get a fresh instance from `AllDeclarations` (for example `AllDeclarations.FontSize`) and call `SetValue(...)`. Every declaration also supports `SetInitial()`, `SetInherit()`, `SetUnset()`, `SetRevert()`, `SetRevertLayer()`, `SetNormal()`, `SetVar(...)` and `SetImportant()`. |
+| Values | `NumeralLengthValue` (`12px`, `1.5rem`, `2in`, every CSS length unit), `PercentValue` (`50%`), `NumeralValue` (`0.75`), `AngleValue` (`45deg`), `TimeValue` (`200ms`), `ResolutionValue` (`2dppx`), `FlexValue` (`1fr`), `RgbColorValue` (`#ff000a`, `#fff`, `#ff000080`), `FontFamilyValue`, `FunctionValue<TEnum>` (`rotate(45deg)`, `oklch(...)`), `MathValue` (`calc(100% - 2rem)`, `clamp(...)`), `VarValue` (`var(--gap, 8px)`), `ValueList` (comma- or space-separated), `SimpleValue` (raw text). |
+
+### Variables and math
+
+```csharp
+var root = new Rule(Selector.Tag(":root"))
+    .AddDeclaration(AllDeclarations.CustomProperty("gap").SetValue(NumeralLengthValue.Rem(1)));
+
+var card = new Rule(Selector.Class("card"))
+    .AddDeclaration(AllDeclarations.Width.SetValue(MathValue.Calc(PercentValue.Make(100), MathOperators.subtract, NumeralLengthValue.Rem(2))))
+    .AddDeclaration(AllDeclarations.Gap.SetVar(new VarValue("gap", NumeralLengthValue.Pixel(8))));
+```
+
+Output:
+
+```css
+:root
+{
+--gap : 1rem;
+}
+.card
+{
+width : calc(100% - 2rem);
+gap : var(--gap, 8px);
+}
+```
 
 ### Selectors and pseudo-classes
 

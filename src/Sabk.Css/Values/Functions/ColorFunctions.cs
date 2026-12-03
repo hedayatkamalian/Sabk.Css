@@ -3,5 +3,15 @@
 public enum ColorFunctions
 {
     rgb,
-    hsl
+    hsl,
+    rgba,
+    hsla,
+    hwb,
+    lab,
+    lch,
+    oklab,
+    oklch,
+    color,
+    color_mix,
+    light_dark
 }

@@ -149,6 +149,8 @@ public enum CssColorValues
     white,
     whitesmoke,
     yellow,
-    yellowgreen
+    yellowgreen,
+    currentcolor,
+    transparent
 }
 

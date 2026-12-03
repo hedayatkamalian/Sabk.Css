@@ -9,23 +9,58 @@ public class Declaration : AcceptInitials
     public string Property { get; private set; }
     public ValueBase? Value { get; protected set; }
     private bool _important { get; set; }
+    protected ValueBase? OverrideValue { get; private set; }
 
     public Declaration SetInitial()
     {
-        Value = new SimpleValue("initial");
-        return this;
+        return SetOverride(new SimpleValue("initial"));
     }
 
     public Declaration SetInherit()
     {
-        Value = new SimpleValue("inherit");
-        return this;
+        return SetOverride(new SimpleValue("inherit"));
     }
 
     public Declaration SetNormal()
     {
-        Value = new SimpleValue("normal");
+        return SetOverride(new SimpleValue("normal"));
+    }
+
+    public Declaration SetUnset()
+    {
+        return SetOverride(new SimpleValue("unset"));
+    }
+
+    public Declaration SetRevert()
+    {
+        return SetOverride(new SimpleValue("revert"));
+    }
+
+    public Declaration SetRevertLayer()
+    {
+        return SetOverride(new SimpleValue("revert-layer"));
+    }
+
+    public Declaration SetVar(VarValue value)
+    {
+        return SetOverride(value ?? throw new ArgumentNullException(nameof(value)));
+    }
+
+    public Declaration SetVar(string name)
+    {
+        return SetOverride(new VarValue(name));
+    }
+
+    private Declaration SetOverride(ValueBase value)
+    {
+        OverrideValue = value;
+        Value = value;
         return this;
+    }
+
+    protected void ClearOverride()
+    {
+        OverrideValue = null;
     }
 
     protected string JoinValues(IEnumerable<ValueBase> values)

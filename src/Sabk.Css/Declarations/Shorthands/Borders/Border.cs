@@ -20,12 +20,14 @@ public class Border : ShortHandBase
 
     public Border SetValue(BorderStyleValues borderStyle)
     {
+        ClearOverride();
         _styleValue = new SimpleValue(borderStyle.ToString(), true);
         return this;
     }
 
     public Border SetValue(BorderStyleValues borderStyle, WidthMixedValue borderWidth)
     {
+        ClearOverride();
         _styleValue = new SimpleValue(borderStyle.ToString(), true);
         _widthValue = borderWidth;
         return this;
@@ -33,6 +35,7 @@ public class Border : ShortHandBase
 
     public ShortHandBase SetValue(BorderStyleValues borderStyle, ColorMixedValue color)
     {
+        ClearOverride();
         _styleValue = new SimpleValue(borderStyle.ToString(), true);
         _colorValue = color;
         return this;
@@ -40,6 +43,7 @@ public class Border : ShortHandBase
 
     public ShortHandBase SetValue(BorderStyleValues borderStyle, WidthMixedValue borderWidth, ColorMixedValue color)
     {
+        ClearOverride();
         _styleValue = new SimpleValue(borderStyle.ToString(), true);
         _widthValue = borderWidth;
         _colorValue = color;
@@ -54,7 +58,11 @@ public class Border : ShortHandBase
 
     public override string ToString()
     {
-        MakeStyle();
+        if (OverrideValue == null)
+        {
+            MakeStyle();
+        }
+
         return base.ToString();
     }
 }

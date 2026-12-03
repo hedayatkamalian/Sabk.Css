@@ -45,7 +45,7 @@ public class Background : ShortHandBase
 
     public override string ToString()
     {
-        Value = MakeValue();
+        Value = OverrideValue ?? MakeValue();
         return base.ToString();
     }
 

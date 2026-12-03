@@ -11,13 +11,13 @@ public class FunctionValue<T> : ValueBase where T : Enum
 
     public FunctionValue(T functionName, IEnumerable<object>? parameters = null)
     {
-        _functionName = functionName.ToString();
+        _functionName = functionName.ToString().DashReplace();
         _parameters = parameters;
     }
 
     public FunctionValue(T functionName, params object[] parameters)
     {
-        _functionName = functionName.ToString();
+        _functionName = functionName.ToString().DashReplace();
         _parameters = parameters;
     }
 

@@ -59,6 +59,7 @@ public class BorderRadius : ShortHandBase
 
     private BorderRadius Set(IEnumerable<ValueBase> values)
     {
+        ClearOverride();
         radiusValues.Clear();
         radiusValues.AddRange(values);
         return this;
@@ -72,7 +73,7 @@ public class BorderRadius : ShortHandBase
 
     public override string ToString()
     {
-        Value = MakeValue();
+        Value = OverrideValue ?? MakeValue();
         return base.ToString();
     }
 }

@@ -6,7 +6,7 @@ using Sabk.Css.Values.Types;
 namespace Sabk.Css.Declarations.Definitions.General;
 
 public class NumeralDeclaration : Declaration
-    , Accept<NumeralLengthValue>, Accept<PercentValue>
+    , Accept<NumeralLengthValue>, Accept<PercentValue>, Accept<MathValue>
 {
     public NumeralDeclaration(CssProperties propertyName) : base(propertyName) { }
 
@@ -21,6 +21,11 @@ public class NumeralDeclaration : Declaration
     }
 
     public Declaration SetValue(PercentValue value)
+    {
+        return SetValueBase(value);
+    }
+
+    public Declaration SetValue(MathValue value)
     {
         return SetValueBase(value);
     }
