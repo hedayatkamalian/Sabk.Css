@@ -117,16 +117,6 @@ dotnet pack src/Sabk.Css/Sabk.Css.csproj -c Release -o artifacts
 
 The test project targets `net10.0`, so the .NET 10 SDK is required. Tests currently expect Windows line endings (`\r\n`), so run them on Windows.
 
-## Releasing
-
-The version is set in `src/Sabk.Css/Sabk.Css.csproj` (`Version`, `PackageVersion`, `AssemblyVersion`, `FileVersion`, all equal).
-
-1. Bump the version in the project file and merge to `main`.
-2. Push a tag that matches it: `git tag v1.0.0 && git push origin v1.0.0`.
-3. The [CI workflow](https://github.com/hedayatkamalian/Sabk.Css/blob/main/.github/workflows/ci.yml) builds, tests, packs and pushes the package and its symbols to nuget.org. It needs a repository secret named `NUGET_API_KEY`.
-
-Every push and pull request to `main` builds, tests and packs; the packages are kept as a workflow artifact.
-
 ## Contributing
 
 Architecture, conventions, the recipe for adding a CSS property and the development workflow are described in [`openspec/rules.md`](https://github.com/hedayatkamalian/Sabk.Css/blob/main/openspec/rules.md).
