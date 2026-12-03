@@ -273,7 +273,6 @@ New type names use correct spelling.
 
 **Known defects / debt:**
 - Tests expect `\r\n` while the library emits `Environment.NewLine`; they pass only on Windows, so CI runs on `windows-latest`.
-- `PseudoClass.Pseudo()` throws `NotImplementedException`; subclasses hide it rather than override it.
 - `Selector.Clone()` does not copy `Combinator`.
 - `BorderRadius.Set(PercentValue topLeft, PercentValue topRight)` uses `topRight` twice.
 - `RgbColorValue` does not reject invalid input; it appends `" invalid !"` to the output.

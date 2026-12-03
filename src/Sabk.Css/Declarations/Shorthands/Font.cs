@@ -10,12 +10,12 @@ public class Font : ShortHandBase
 {
     public Font() : base(CssProperties.font) { }
 
-    public FontStyle? Style { get; private set; } = new FontStyle();
-    public FontVariant? Variant { get; private set; } = new FontVariant();
-    public FontWeight? Weight { get; private set; } = new FontWeight();
-    public FontSize? Size { get; private set; } = new FontSize();
-    public LineHeight? LineHeight { get; private set; } = new LineHeight();
-    public FontFamily? Family { get; private set; } = new FontFamily();
+    public FontStyle Style { get; private set; } = new FontStyle();
+    public FontVariant Variant { get; private set; } = new FontVariant();
+    public FontWeight Weight { get; private set; } = new FontWeight();
+    public FontSize Size { get; private set; } = new FontSize();
+    public LineHeight LineHeight { get; private set; } = new LineHeight();
+    public FontFamily Family { get; private set; } = new FontFamily();
 
     private SimpleValue MakeValue()
     {

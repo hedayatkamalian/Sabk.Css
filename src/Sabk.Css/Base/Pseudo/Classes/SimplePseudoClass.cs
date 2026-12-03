@@ -11,7 +11,7 @@ public class SimplePseudoClass : PseudoClass, IPseudo
         _pseudo = pseudoClassName;
     }
 
-    public string Pseudo()
+    public override string Pseudo()
     {
         return PreparePseudo(_pseudo.ToString());
     }

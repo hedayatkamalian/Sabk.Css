@@ -55,7 +55,28 @@ public class SelectorTests
         clonedSelector.Type.ShouldBe(IdSelector.Type);
         clonedSelector.PseudoElement.ShouldBe(IdSelector.PseudoElement);
         clonedSelector.PseudoClass.ShouldBe(IdSelector.PseudoClass);
-        clonedSelector.ToString().ShouldBe(IdSelector.ToString());  
+        clonedSelector.ToString().ShouldBe(IdSelector.ToString());
+    }
+
+    [Fact]
+    public void SimplePseudoClass_Through_Base_Type_Should_Has_Correct_Output()
+    {
+        PseudoClass pseudo = new SimplePseudoClass(SimplePseudoClassTypes.hover);
+        pseudo.Pseudo().ShouldBe(":hover");
+    }
+
+    [Fact]
+    public void NumeralPseudoClass_Through_Base_Type_Should_Has_Correct_Output()
+    {
+        PseudoClass pseudo = new NumeralPseudoClass(NumeralPseudoClassTypes.nth_child, 2);
+        pseudo.Pseudo().ShouldBe(":nth-child(2)");
+    }
+
+    [Fact]
+    public void StringPseudoClass_Through_Base_Type_Should_Has_Correct_Output()
+    {
+        PseudoClass pseudo = new StringPseudoClass(StringPseudoClassTypes.not, ".active");
+        pseudo.Pseudo().ShouldBe(":not(.active)");
     }
 }
 

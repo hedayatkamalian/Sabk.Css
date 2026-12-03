@@ -66,6 +66,7 @@ public class BorderTests
         border.ToString().ShouldBe("border-top : ridge 10px #aabbcc;");
     }
 
+    [Fact]
     public void BorderBottom_Should_Has_Correct_Output_With_Single_Parameter()
     {
         var border = new BorderBottom();
@@ -121,6 +122,7 @@ public class BorderTests
         border.ToString().ShouldBe("border-left : ridge 10px #aabbcc;");
     }
 
+    [Fact]
     public void BorderRight_Should_Has_Correct_Output_With_Single_Parameter()
     {
         var border = new BorderRight();

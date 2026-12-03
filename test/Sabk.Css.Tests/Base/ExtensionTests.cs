@@ -52,4 +52,16 @@ public class ExtensionTests
         addedDeclaration?.First(p => p.Property == CssProperties.height.ToString()).Value?.ToString().ShouldBe("200px");
 
     }
+
+    [Fact]
+    public void Extension_ToSign_With_Undefined_SelectorType_Should_Throw()
+    {
+        Should.Throw<ArgumentOutOfRangeException>(() => ((SelectorType)99).ToSign());
+    }
+
+    [Fact]
+    public void Extension_ToSign_With_Undefined_SelectorCombinatorType_Should_Throw()
+    {
+        Should.Throw<ArgumentOutOfRangeException>(() => ((SelectorCombinatorTypes)99).ToSign());
+    }
 }
