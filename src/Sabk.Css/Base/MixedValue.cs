@@ -2,10 +2,10 @@
 
 public class MixedValue : ValueBase
 {
-    protected ValueBase _mixedValue { get; set; }
+    protected ValueBase? _mixedValue { get; set; }
 
     public override string Value()
     {
-        return _mixedValue.Value();
+        return _mixedValue?.Value() ?? string.Empty;
     }
 }

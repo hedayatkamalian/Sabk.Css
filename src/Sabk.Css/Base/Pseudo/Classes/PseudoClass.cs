@@ -2,8 +2,5 @@
 
 public abstract class PseudoClass : PseudoBase, IPseudo
 {
-    public string Pseudo()
-    {
-        throw new NotImplementedException();
-    }
+    public abstract string Pseudo();
 }

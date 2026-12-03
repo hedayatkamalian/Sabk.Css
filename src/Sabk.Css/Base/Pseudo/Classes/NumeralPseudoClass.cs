@@ -14,7 +14,7 @@ public class NumeralPseudoClass : PseudoClass, IPseudo
         _value = value;
     }
 
-    public string Pseudo()
+    public override string Pseudo()
     {
         return $"{PreparePseudo(_pseudo.ToString())}({_value.ToString(CultureInfo.InvariantCulture)})";
     }
