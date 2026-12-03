@@ -20,11 +20,12 @@
 		<AssemblyTitle>Sabk.Css</AssemblyTitle>
 		<Authors>Hedayat Kamalian</Authors>
 		<Company>Hedayat Kamalian</Company>
-		<Copyright>Copyright © Hedayat Kamalian 2024</Copyright>
-		<Description>A small, dependency-free library for building CSS in memory through a strongly-typed, fluent object model and rendering it to text or a .css file.</Description>
-		<PackageTags>css;css-generator;stylesheet;fluent;builder</PackageTags>
+		<Copyright>Copyright © Hedayat Kamalian 2026</Copyright>
+		<Description>Build CSS from C# with a strongly-typed, fluent object model and render it to text or a .css file. Every CSS property is a class and every keyword an enum member, so invalid property/value pairs do not compile. Output is culture-independent. No dependencies; targets .NET Standard 2.0 and .NET 10.</Description>
+		<PackageTags>css;css-builder;css-generator;css-in-csharp;stylesheet;style;fluent;fluent-api;strongly-typed;codegen</PackageTags>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>
 		<PackageProjectUrl>https://github.com/hedayatkamalian/Sabk.Css</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/hedayatkamalian/Sabk.Css.git</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
@@ -37,6 +38,7 @@
 
 	<ItemGroup>
 		<None Include="..\..\README.md" Pack="true" PackagePath="\" />
+		<None Include="..\..\assets\icon.png" Pack="true" PackagePath="\" />
 	</ItemGroup>
 
 </Project>

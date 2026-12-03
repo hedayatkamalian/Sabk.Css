@@ -29,7 +29,7 @@ This file is intentionally self-contained: unlike a full application, the librar
 | Test project | `test/Sabk.Css.Tests/Sabk.Css.Tests.csproj` — `net10.0`, xUnit + Shouldly, references the library |
 | Solution | `Sabk.Css.sln` (repository root) |
 | Runtime dependencies | **None.** The library references only the BCL. |
-| CI | `.github/workflows/ci.yml` — Build → Test → Pack on every push/PR to `main`; on a `v*` tag it also pushes the package and symbols to nuget.org |
+| CI | `.github/workflows/ci.yml` — Build → Test → Pack on every push/PR to `main`; on a `v*` tag a `publish` job pushes the package and symbols to nuget.org via Trusted Publishing |
 | License | MIT (`LICENSE`) |
 
 Running tests locally requires the **.NET 10 SDK** (`dotnet test Sabk.Css.sln`).
@@ -236,8 +236,17 @@ If you are unsure which category a change belongs to, treat it as non-trivial an
   - Additive change (new property / value / overload) → minor bump.
   - Bug fix with no API change → patch bump.
   - Breaking change (§8 or removed/renamed public API) → requires explicit approval, bumps the major version and must be called out in the PR.
-- Releasing: merge the version bump to `main`, then push a tag `v<version>` (e.g. `v1.0.0`). The CI workflow refuses a tag that does not match the project version, and pushes to nuget.org with the `NUGET_API_KEY` repository secret.
-- Package metadata (`PackageId`, description, tags, license, README, repository URL, symbols) lives in the library project file. The repository `README.md` is packed into the package and is its nuget.org page.
+- Releasing:
+  1. One-time setup — publishing uses nuget.org **Trusted Publishing** (GitHub OIDC); there is no long-lived API key:
+     - On nuget.org → *Trusted Publishing*, add a policy: repository owner `hedayatkamalian`, repository `Sabk.Css`, workflow file `ci.yml` (file name only), environment empty.
+     - Store the nuget.org **username** (profile name, not the e-mail) as the GitHub repository secret `NUGET_USER` (Settings → Secrets and variables → Actions).
+     - A policy for a private repository starts as temporarily active for 7 days and becomes permanent after the first successful publish; if it lapses, restart the window on nuget.org.
+  2. Bump the four version properties in the library project file and merge to `main` through a PR.
+  3. Push a tag `v<version>` from the merged commit on `main`: `git tag v1.0.0 && git push origin v1.0.0`.
+  4. The CI workflow builds, tests, checks that the tag matches the project version (it fails otherwise) and packs; then the separate `publish` job (the only job with `id-token: write`) exchanges the GitHub OIDC token for a one-hour nuget.org key with `NuGet/login` and pushes the `.nupkg` and `.snupkg` to nuget.org (`--skip-duplicate`, so re-running a tag is harmless). nuget.org then validates and indexes the package, which can take a few minutes up to an hour before it is installable.
+  5. A published version cannot be overwritten or deleted, only unlisted on nuget.org. To fix a bad release, publish a new patch version.
+- Every push and PR to `main` builds, tests and packs without publishing; the packages are kept as the `packages` workflow artifact.
+- Package metadata (`PackageId`, description, tags, license, README, icon, repository URL, symbols) lives in the library project file. The repository `README.md` is packed into the package and is its nuget.org page. The package icon is `assets/icon.png` (128×128 PNG); `assets/icon.svg` is its source and `assets/icon-512.png` a large export, neither is packed.
 - Everything `public` is API. Keep new helpers `private`/`protected` unless consumers need them.
 - Do not change `RootNamespace`, `PackageId`, authorship or copyright metadata without approval.
 - The library must stay free of third-party runtime dependencies.
