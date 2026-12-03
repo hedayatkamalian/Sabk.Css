@@ -58,7 +58,7 @@ public class CultureInvariantTests
     public void FunctionValue_Should_Format_Numeric_Parameters_Invariantly(string culture)
     {
         Render(culture, () => new FunctionValue<functionNames>(functionNames.fun_name, 1, -2, 4.3, 0.5f, 1.25m).Value())
-            .ShouldBe("fun_name(1, -2, 4.3, 0.5, 1.25)");
+            .ShouldBe("fun-name(1, -2, 4.3, 0.5, 1.25)");
     }
 
     [Theory]

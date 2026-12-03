@@ -56,4 +56,39 @@ public class NumeralLengthValue : ValueBase
     {
         return new NumeralLengthValue(value, LengthUnits.px);
     }
+
+    public static NumeralLengthValue Em(double value)
+    {
+        return new NumeralLengthValue(value, LengthUnits.em);
+    }
+
+    public static NumeralLengthValue Rem(double value)
+    {
+        return new NumeralLengthValue(value, LengthUnits.rem);
+    }
+
+    public static NumeralLengthValue Ch(double value)
+    {
+        return new NumeralLengthValue(value, LengthUnits.ch);
+    }
+
+    public static NumeralLengthValue Vw(double value)
+    {
+        return new NumeralLengthValue(value, LengthUnits.vw);
+    }
+
+    public static NumeralLengthValue Vh(double value)
+    {
+        return new NumeralLengthValue(value, LengthUnits.vh);
+    }
+
+    public static NumeralLengthValue Vmin(double value)
+    {
+        return new NumeralLengthValue(value, LengthUnits.vmin);
+    }
+
+    public static NumeralLengthValue Vmax(double value)
+    {
+        return new NumeralLengthValue(value, LengthUnits.vmax);
+    }
 }

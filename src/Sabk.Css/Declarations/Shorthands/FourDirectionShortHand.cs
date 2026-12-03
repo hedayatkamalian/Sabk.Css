@@ -59,6 +59,7 @@ public class FourDirectionShortHand : ShortHandBase
 
     private FourDirectionShortHand SetValue(IEnumerable<ValueBase> values)
     {
+        ClearOverride();
         _directionValues.Clear();
         _directionValues.AddRange(values);
         return this;
@@ -72,7 +73,7 @@ public class FourDirectionShortHand : ShortHandBase
 
     public override string ToString()
     {
-        Value = MakeValue();
+        Value = OverrideValue ?? MakeValue();
         return base.ToString();
     }
 }

@@ -68,7 +68,7 @@ CssFile                         file name + ordered list of Rules; ToString() / 
 Declarations  ──►  Values  ──►  Base
       └──────────────────────►  Base
 ```
-- `Base` contains the abstractions and core model. It must not depend on concrete declarations, and should depend on `Values` only for the primitive value types it already uses (`SimpleValue`).
+- `Base` contains the abstractions and core model. It must not depend on concrete declarations, and should depend on `Values` only for the primitive value types it already uses (`SimpleValue`, and `VarValue` for `Declaration.SetVar`).
 - `Values` contains value types, value enums and function enums. It must not depend on `Declarations`.
 - `Declarations` contains the concrete CSS properties and the `AllDeclarations` registry. It may use everything else.
 - Tests depend on the public API only.
@@ -85,7 +85,8 @@ src/Sabk.Css/
 │   ├── ShortHandBase.cs          base class of every shorthand
 │   ├── ValueBase.cs, MixedValue.cs
 │   ├── Extensions.cs             DashReplace, SpaceReplace, ToSign, declaration-list helpers
-│   ├── Enums/                    CssProperties, LengthUnits, SelectorType, SelectorCombinatorTypes
+│   ├── Enums/                    CssProperties, LengthUnits, AngleUnits, TimeUnits,
+│   │                             ResolutionUnits, SelectorType, SelectorCombinatorTypes
 │   ├── Interfaces/               Accept<T>, AcceptFirstOrBoth<T1,T2>, AcceptInitials
 │   └── Pseudo/                   pseudo-classes, pseudo-elements and their enums
 ├── Declarations/                 Sabk.Css.Declarations
@@ -99,7 +100,9 @@ src/Sabk.Css/
     ├── Functions/                function-name enums: <Area>Functions (e.g. TransformFunctions)
     ├── Mixed/                    MixedValue subclasses accepting more than one value kind
     └── Types/                    SimpleValue, NumeralValue, NumeralLengthValue, PercentValue,
-                                  RgbColorValue, FontFamilyValue, FunctionValue<T>, DoubleValue
+                                  RgbColorValue, FontFamilyValue, FunctionValue<T>, DoubleValue,
+                                  DimensionValue<TUnit> (AngleValue, TimeValue, ResolutionValue),
+                                  FlexValue, MathValue, VarValue, ValueList
 
 test/Sabk.Css.Tests/
 ├── GlobalUsings.cs
@@ -115,11 +118,11 @@ test/Sabk.Css.Tests/
 
 ### 6.1 Declarations (CSS properties)
 - One concrete class per CSS property, named after the property in PascalCase (`text-transform` → `TextTransform`).
-- It inherits `Declaration` (or a shared intermediate base, see below) and passes the matching `CssProperties` member to the base constructor.
+- It inherits `Declaration` (or a shared intermediate base, see below) and passes the matching `CssProperties` member to the base constructor. The one exception is `CustomProperty`, which passes its normalized `--name` string.
 - It exposes `SetValue(...)` overloads only for the value kinds that are valid for that property. Each typed overload is backed by an `Accept<T>` (or `AcceptFirstOrBoth<T1,T2>`) interface on the class.
 - `SetValue` returns `Declaration` so calls can be chained (`.SetValue(...).SetImportant()`). Shorthands return their own type.
 - Values are stored only through the protected `SetValueBase(...)` helpers. Do not assign `Value` directly except inside a shorthand's render step.
-- Every declaration gets `SetInitial()`, `SetInherit()`, `SetNormal()` and `SetImportant()` from `Declaration`; do not re-implement them.
+- Every declaration gets `SetInitial()`, `SetInherit()`, `SetUnset()`, `SetRevert()`, `SetRevertLayer()`, `SetNormal()`, `SetVar(...)` and `SetImportant()` from `Declaration`; do not re-implement them.
 
 Reuse the shared intermediate bases instead of duplicating overloads:
 
@@ -136,12 +139,18 @@ If a new property fits one of these, its class should be a constructor-only subc
 ### 6.2 Shorthands
 - Inherit `ShortHandBase`.
 - Hold their parts either as typed longhand properties (`Font.Size`, `Background.Color`) or as private fields set by `SetValue`.
-- Build the value in a private `MakeValue()`/`MakeStyle()` and assign it to `Value` inside `ToString()` before calling `base.ToString()`.
+- Build the value in a private `MakeValue()`/`MakeStyle()` and assign it to `Value` inside `ToString()` before calling `base.ToString()` — unless `OverrideValue` is set (by a CSS-wide keyword or `SetVar`), in which case render it instead (`Value = OverrideValue ?? MakeValue();`).
+- The shorthand's own `SetValue`/`Set` methods call `ClearOverride()` so a later value replaces an earlier keyword.
 - Empty parts must be skipped (use `JoinValues`, which drops null/empty values) so no double spaces are emitted.
 
 ### 6.3 Values
 - Every value is a `ValueBase` with `Value()` returning the exact CSS text.
 - Pick the most specific existing type: `NumeralLengthValue` (number + `LengthUnits`), `PercentValue`, `NumeralValue` (unitless), `RgbColorValue`, `FontFamilyValue`, `FunctionValue<TEnum>`, `DoubleValue`, `SimpleValue` (raw text).
+- Other units: `AngleValue` (`deg`…), `TimeValue` (`s`, `ms`), `ResolutionValue` (`dpi`…), all `DimensionValue<TUnit>` with a unit enum in `Base/Enums`; `FlexValue` (`fr`).
+- Expressions and lists: `MathValue` (`calc`, `min`, `max`, `clamp`), `VarValue` (`var(--x[, fallback])`), `ValueList.Comma/Space` for multi-value properties.
+- CSS-wide keywords (`initial`, `inherit`, `unset`, `revert`, `revert-layer`) and `var()` are set through `Declaration` (`SetUnset()`, `SetVar(...)`, …); do not add them to keyword enums.
+- New members of an existing enum are **appended**, so the numeric value of existing members never changes.
+- `FunctionValue` renders `_` in function names as `-` (`linear_gradient` → `linear-gradient`).
 - A value that may be one of several kinds is a `MixedValue` subclass in `Values/Mixed`, with one constructor per accepted kind.
 - Prefer static factories already present (`NumeralLengthValue.Pixel/Point`, `PercentValue.Make`, `NumeralValue.Make`) and add new ones in the same style rather than new public constructors with ambiguous overloads.
 
@@ -162,6 +171,7 @@ Enums are the main way keywords enter the library. The rendering rules are mecha
 
 ### 6.5 The `AllDeclarations` registry
 - Every public declaration and shorthand **must** have a static property in `Declarations/AllDeclarations.cs`, returning a **new instance on every access** (`{ get { return new X(); } }`) — never a cached/shared instance, because declarations are mutable.
+- Exception: `CustomProperty` has no fixed name, so it is a static method, `AllDeclarations.CustomProperty(name)`, still returning a new instance per call.
 - Keep entries grouped alphabetically by first letter, as the file already is.
 
 ### 6.6 Selectors, pseudo-classes and pseudo-elements
@@ -276,7 +286,6 @@ New type names use correct spelling.
 - `Selector.Clone()` does not copy `Combinator`.
 - `BorderRadius.Set(PercentValue topLeft, PercentValue topRight)` uses `topRight` twice.
 - `RgbColorValue` does not reject invalid input; it appends `" invalid !"` to the output.
-- `LengthUnits` only supports `px`, `pt`, `vw`, `vh`.
 
 When a known issue is fixed, remove it from this list in the same change.
 
