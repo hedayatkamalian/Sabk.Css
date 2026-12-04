@@ -7,5 +7,10 @@ public enum PseudoElementsTypes
     first_letter,
     first_line,
     marker,
-    selection
+    selection,
+    placeholder,
+    backdrop,
+    file_selector_button,
+    cue,
+    view_transition
 }

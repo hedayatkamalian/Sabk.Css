@@ -6,4 +6,5 @@ public enum SelectorCombinatorTypes
     child,
     adjacent_sibling,
     general_sibling,
+    column
 }

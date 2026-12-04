@@ -11,7 +11,11 @@ public class PseudoElement : PseudoBase, IPseudo
         _pseudo = pseudo;
     }
 
-    public string Pseudo()
+    protected PseudoElement()
+    {
+    }
+
+    public virtual string Pseudo()
     {
         return PreparePseudo(_pseudo.ToString(), true);
     }

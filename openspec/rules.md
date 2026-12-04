@@ -45,10 +45,12 @@ The library is a tree of plain objects whose `ToString()` produces CSS. Each lev
 
 ```
 CssFile                         file name + ordered list of Rules; ToString() / Save(path)
- └─ Rule                        list of Selectors + list of Declarations
-     ├─ Selector                type (Tag/Id/Class/All) + name + optional PseudoClass,
-     │   ├─ PseudoClass          PseudoElement and Combinator
-     │   └─ PseudoElement
+ └─ Rule                        list of Selectors (+ comma-separated SelectorGroups)
+     │                          + list of Declarations + NestedRules
+     ├─ Selector                type (Tag/Id/Class/All/Nesting/Attribute) + name
+     │   ├─ AttributeSelector    + compound parts (classes, ids, attributes)
+     │   ├─ PseudoClass          + PseudoClasses + optional PseudoElement + Combinator
+     │   └─ PseudoElement / FunctionalPseudoElement
      └─ Declaration             one CSS property + one ValueBase (+ !important)
          ├─ <Concrete property>  e.g. Color, Width, Display …   (Declarations/Definitions)
          └─ ShortHandBase        composes several longhands       (Declarations/Shorthands)
@@ -60,7 +62,7 @@ CssFile                         file name + ordered list of Rules; ToString() / 
 - `ValueBase.Value()` returns the textual CSS value; `ValueBase.ToString()` delegates to it.
 - `Declaration.ToString()` → `"{property} : {value}{ !important};"`.
 - Shorthands (`ShortHandBase` subclasses) compute their `Value` inside their `ToString()` override from their parts, then call `base.ToString()`.
-- `Rule.ToString()` → concatenated selectors, newline, `{`, newline, one declaration per line, `}`. A rule with no selectors renders as an empty string.
+- `Rule.ToString()` → concatenated selectors (each `AddGroup` chain appended after `, `), newline, `{`, newline, one declaration per line, each non-empty nested rule followed by a newline, `}`. A rule with no selectors renders as an empty string.
 - `CssFile.ToString()` → each rule followed by a newline; `CssFile.Save(path)` writes it to `Path.Combine(path, FileName)`. This is the **only** I/O in the library.
 
 ### 4.3 Layers and dependency direction
@@ -81,12 +83,14 @@ Declarations  ──►  Values  ──►  Base
 src/Sabk.Css/
 ├── Base/                         Sabk.Css.Base
 │   ├── CssFile.cs, Rule.cs, Selector.cs
+│   ├── Attributes/               AttributeSelector
 │   ├── Declaration.cs            base class of every property
 │   ├── ShortHandBase.cs          base class of every shorthand
 │   ├── ValueBase.cs, MixedValue.cs
 │   ├── Extensions.cs             DashReplace, SpaceReplace, ToSign, declaration-list helpers
 │   ├── Enums/                    CssProperties, LengthUnits, AngleUnits, TimeUnits,
-│   │                             ResolutionUnits, SelectorType, SelectorCombinatorTypes
+│   │                             ResolutionUnits, SelectorType, SelectorCombinatorTypes,
+│   │                             AttributeMatchTypes, AttributeCaseTypes
 │   ├── Interfaces/               Accept<T>, AcceptFirstOrBoth<T1,T2>, AcceptInitials
 │   └── Pseudo/                   pseudo-classes, pseudo-elements and their enums
 ├── Declarations/                 Sabk.Css.Declarations
@@ -175,9 +179,12 @@ Enums are the main way keywords enter the library. The rendering rules are mecha
 - Keep entries grouped alphabetically by first letter, as the file already is.
 
 ### 6.6 Selectors, pseudo-classes and pseudo-elements
-- Create selectors through the static factories `Selector.Id/Class/Tag` or `new Selector(name, SelectorType)`.
-- Pseudo-classes are `SimplePseudoClass`, `NumeralPseudoClass` (numeric argument) or `StringPseudoClass` (string argument), each driven by its enum in `Base/Pseudo/Enums/Classes`. Pseudo-elements use `PseudoElement` with `PseudoElementsTypes`.
-- Selector combinators are expressed with `SetCombinator(SelectorCombinatorTypes)` on the left-hand selector; selectors in a `Rule` are concatenated in order.
+- Create selectors through the static factories `Selector.Id/Class/Tag/Attribute/Nesting` or `new Selector(name, SelectorType)`. Attribute selectors are created only through `Selector.Attribute(...)`; the public constructor throws for `SelectorType.Attribute`.
+- Compound selectors add parts with `AddClass`, `AddId` and `AddAttribute` (`AttributeSelector`); parts render in insertion order after the type and name, then the pseudo-classes, then the pseudo-element, then the combinator.
+- `AddPseudoClass` appends a pseudo-class; `SetPseudoClass` replaces all of them with one (`null` removes them all). `PseudoClass` returns the first.
+- Pseudo-classes are `SimplePseudoClass`, `NumeralPseudoClass` (numeric argument), `StringPseudoClass` (string argument, e.g. `:lang`, `:dir`), `NthPseudoClass` (`an+b`, `odd`/`even`, `of S`) or `SelectorListPseudoClass` (`:is/:where/:has/:not` with a selector list, `:host()/:host-context()` with exactly one selector), each driven by its enum in `Base/Pseudo/Enums/Classes`. Pseudo-elements use `PseudoElement` with `PseudoElementsTypes`, or `FunctionalPseudoElement` (a `PseudoElement` subclass) with `FunctionalPseudoElementTypes`.
+- Selector combinators are expressed with `SetCombinator(SelectorCombinatorTypes)` on the left-hand selector (including the column combinator `||`); selectors in a `Rule` are concatenated in order. Comma-separated selectors are added with `Rule.AddGroup(...)`; nested rules (CSS nesting with `&`) with `Rule.AddNestedRule(...)`.
+- `Selector.Clone()` copies every part, including the combinator.
 
 ---
 
@@ -283,7 +290,6 @@ New type names use correct spelling.
 
 **Known defects / debt:**
 - Tests expect `\r\n` while the library emits `Environment.NewLine`; they pass only on Windows, so CI runs on `windows-latest`.
-- `Selector.Clone()` does not copy `Combinator`.
 - `BorderRadius.Set(PercentValue topLeft, PercentValue topRight)` uses `topRight` twice.
 - `RgbColorValue` does not reject invalid input; it appends `" invalid !"` to the output.
 

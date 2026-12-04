@@ -26,5 +26,20 @@ public enum SimplePseudoClassTypes
     root,
     target,
     valid,
-    visited
+    visited,
+    focus_visible,
+    focus_within,
+    placeholder_shown,
+    @default,
+    indeterminate,
+    any_link,
+    user_valid,
+    user_invalid,
+    autofill,
+    defined,
+    scope,
+    popover_open,
+    modal,
+    fullscreen,
+    host
 }

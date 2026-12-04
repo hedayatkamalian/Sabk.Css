@@ -56,8 +56,8 @@ opacity : 0.75;
 | Type | Role |
 |---|---|
 | `CssFile` | A file name and an ordered list of rules. `ToString()` renders it; `Save(path)` writes it to `path/FileName`. |
-| `Rule` | One or more selectors plus a list of declarations. |
-| `Selector` | `Selector.Id`, `Selector.Class`, `Selector.Tag`, or `new Selector(name, SelectorType.All)`, with optional pseudo-class, pseudo-element and combinator. |
+| `Rule` | One or more selectors plus a list of declarations. `AddGroup(...)` adds a comma-separated selector (`h1, h2`); `AddNestedRule(...)` nests a rule inside the block (CSS nesting). |
+| `Selector` | `Selector.Id`, `Selector.Class`, `Selector.Tag`, `Selector.Attribute`, `Selector.Nesting()` (`&`), or `new Selector(name, SelectorType.All)`. Add compound parts with `AddClass`, `AddId`, `AddAttribute`, any number of pseudo-classes with `AddPseudoClass`, an optional pseudo-element and a combinator (including the column combinator `||`). |
 | `Declaration` | One CSS property and its value. Get a fresh instance from `AllDeclarations` (for example `AllDeclarations.FontSize`) and call `SetValue(...)`. Every declaration also supports `SetInitial()`, `SetInherit()`, `SetUnset()`, `SetRevert()`, `SetRevertLayer()`, `SetNormal()`, `SetVar(...)` and `SetImportant()`. |
 | Values | `NumeralLengthValue` (`12px`, `1.5rem`, `2in`, every CSS length unit), `PercentValue` (`50%`), `NumeralValue` (`0.75`), `AngleValue` (`45deg`), `TimeValue` (`200ms`), `ResolutionValue` (`2dppx`), `FlexValue` (`1fr`), `RgbColorValue` (`#ff000a`, `#fff`, `#ff000080`), `FontFamilyValue`, `FunctionValue<TEnum>` (`rotate(45deg)`, `oklch(...)`), `MathValue` (`calc(100% - 2rem)`, `clamp(...)`), `VarValue` (`var(--gap, 8px)`), `ValueList` (comma- or space-separated), `SimpleValue` (raw text). |
 
@@ -106,6 +106,44 @@ var rule = new Rule().AddSelector(parent).AddSelector(child);
 // .menu:hover > li::before
 ```
 
+Compound, attribute and functional selectors, selector groups and nesting:
+
+```csharp
+using Sabk.Css.Base.Attributes;
+
+var link = Selector.Tag("a")
+    .AddClass("external")
+    .AddAttribute(new AttributeSelector("href", AttributeMatchTypes.prefix, "https"))
+    .AddPseudoClass(new SimplePseudoClass(SimplePseudoClassTypes.hover))
+    .AddPseudoClass(new SimplePseudoClass(SimplePseudoClassTypes.focus_visible));
+// a.external[href^="https"]:hover:focus-visible
+
+var item = Selector.Tag("li")
+    .AddPseudoClass(new NthPseudoClass(NumeralPseudoClassTypes.nth_child, 2, 1).Of(Selector.Class("item")))
+    .AddPseudoClass(new SelectorListPseudoClass(SelectorListPseudoClassTypes.not, Selector.Class("hidden"), Selector.Id("x")));
+// li:nth-child(2n+1 of .item):not(.hidden, #x)
+
+var button = new Rule(Selector.Class("button"), AllDeclarations.Color.SetValue(CssColorValues.red))
+    .AddGroup(Selector.Tag("button"))
+    .AddNestedRule(new Rule(Selector.Nesting().AddPseudoClass(new SimplePseudoClass(SimplePseudoClassTypes.hover)),
+        AllDeclarations.Color.SetValue(CssColorValues.blue)));
+```
+
+Output of `button`:
+
+```css
+.button, button
+{
+color : red;
+&:hover
+{
+color : blue;
+}
+}
+```
+
+Other pseudo-classes and pseudo-elements: `StringPseudoClass` (`:lang(fa)`, `:dir(rtl)`), `SelectorListPseudoClass` (`:is()`, `:where()`, `:has()`, `:not()`, `:host()`, `:host-context()`), `NthPseudoClass` (`an+b`, `odd`, `even`, `of S`), and `FunctionalPseudoElement` (`::part()`, `::slotted()`, `::highlight()`, `::cue()`, `::view-transition-*()`).
+
 ### Keyword naming
 
 Enum members map to CSS keywords mechanically:
@@ -122,7 +160,7 @@ Enum members map to CSS keywords mechanically:
 The emitted text is part of the public contract:
 
 - Declaration: `property : value;` (with ` !important` before `;` when set).
-- Rule: selectors, a new line, `{`, one declaration per line, `}`. A rule without selectors renders as an empty string.
+- Rule: selectors (selector groups joined with `, `), a new line, `{`, one declaration per line, then each nested rule followed by a new line, `}`. A rule without selectors renders as an empty string.
 - File: each rule followed by a new line. New lines are `Environment.NewLine`.
 - Lengths are rounded to two decimal places, and every number is formatted with the invariant culture.
 
