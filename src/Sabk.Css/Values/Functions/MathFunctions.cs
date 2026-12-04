@@ -5,5 +5,8 @@ public enum MathFunctions
     calc,
     min,
     max,
-    clamp
+    clamp,
+    round,
+    mod,
+    abs
 }

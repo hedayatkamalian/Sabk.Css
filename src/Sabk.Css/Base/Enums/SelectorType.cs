@@ -5,5 +5,7 @@ public enum SelectorType
     Tag,
     Id,
     Class,
-    All
+    All,
+    Nesting,
+    Attribute
 }

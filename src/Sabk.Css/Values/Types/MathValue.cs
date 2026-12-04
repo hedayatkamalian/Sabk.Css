@@ -75,6 +75,57 @@ public class MathValue : ValueBase
         return new MathValue(MathFunctions.clamp, JoinArguments(new[] { min, preferred, max }, nameof(min)));
     }
 
+    public static MathValue Round(ValueBase value, ValueBase? interval = null)
+    {
+        return new MathValue(MathFunctions.round, JoinArguments(RoundArguments(value, interval), nameof(value)));
+    }
+
+    public static MathValue Round(RoundingStrategies strategy, ValueBase value, ValueBase? interval = null)
+    {
+        if (!Enum.IsDefined(typeof(RoundingStrategies), strategy))
+        {
+            throw new ArgumentOutOfRangeException(nameof(strategy), strategy, null);
+        }
+
+        var strategyName = strategy.ToString().DashReplace();
+        return new MathValue(MathFunctions.round, $"{strategyName}, {JoinArguments(RoundArguments(value, interval), nameof(value))}");
+    }
+
+    public static MathValue Mod(ValueBase dividend, ValueBase divisor)
+    {
+        if (dividend == null)
+        {
+            throw new ArgumentNullException(nameof(dividend));
+        }
+
+        if (divisor == null)
+        {
+            throw new ArgumentNullException(nameof(divisor));
+        }
+
+        return new MathValue(MathFunctions.mod, JoinArguments(new[] { dividend, divisor }, nameof(dividend)));
+    }
+
+    public static MathValue Abs(ValueBase value)
+    {
+        if (value == null)
+        {
+            throw new ArgumentNullException(nameof(value));
+        }
+
+        return new MathValue(MathFunctions.abs, value.Value());
+    }
+
+    private static ValueBase[] RoundArguments(ValueBase value, ValueBase? interval)
+    {
+        if (value == null)
+        {
+            throw new ArgumentNullException(nameof(value));
+        }
+
+        return interval == null ? new[] { value } : new[] { value, interval };
+    }
+
     private static string JoinArguments(ValueBase[] values, string parameterName)
     {
         if (values == null || values.Length == 0)

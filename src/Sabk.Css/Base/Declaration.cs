@@ -21,7 +21,7 @@ public class Declaration : AcceptInitials
         return SetOverride(new SimpleValue("inherit"));
     }
 
-    public Declaration SetNormal()
+    protected Declaration SetNormalBase()
     {
         return SetOverride(new SimpleValue("normal"));
     }

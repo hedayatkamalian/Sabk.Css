@@ -2,5 +2,7 @@
 
 public enum StringPseudoClassTypes
 {
-    not
+    not,
+    lang,
+    dir
 }

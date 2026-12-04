@@ -6,7 +6,7 @@ using Sabk.Css.Values.Types;
 
 namespace Sabk.Css.Declarations.Definitions.Display;
 
-public class Content : Declaration, Accept<FunctionValue<ContentFunctions>>, Accept<ContentValues>
+public class Content : Declaration, Accept<FunctionValue<ContentFunctions>>, Accept<ContentValues>, Accept<EnvValue>, Accept<AttrValue>, AcceptNormal
 {
     public Content() : base(Base.Enums.CssProperties.content) { }
 
@@ -23,5 +23,20 @@ public class Content : Declaration, Accept<FunctionValue<ContentFunctions>>, Acc
     public Declaration SetValue(FunctionValue<ContentFunctions> value)
     {
         return SetValueBase(value);
+    }
+
+    public Declaration SetValue(EnvValue value)
+    {
+        return SetValueBase(value);
+    }
+
+    public Declaration SetValue(AttrValue value)
+    {
+        return SetValueBase(value);
+    }
+
+    public Declaration SetNormal()
+    {
+        return SetNormalBase();
     }
 }

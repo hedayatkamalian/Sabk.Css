@@ -22,6 +22,8 @@ public static class Extensions
             SelectorType.Class => ".",
             SelectorType.Id => "#",
             SelectorType.All => "*",
+            SelectorType.Nesting => "&",
+            SelectorType.Attribute => string.Empty,
             _ => throw new ArgumentOutOfRangeException(nameof(selectorType), selectorType, null)
         };
     }
@@ -34,6 +36,7 @@ public static class Extensions
             SelectorCombinatorTypes.child => " > ",
             SelectorCombinatorTypes.adjacent_sibling => " + ",
             SelectorCombinatorTypes.general_sibling => " ~ ",
+            SelectorCombinatorTypes.column => " || ",
             _ => throw new ArgumentOutOfRangeException(nameof(selectorType), selectorType, null)
         };
     }

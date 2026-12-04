@@ -4,7 +4,5 @@ public enum BackgroundAttachmentValues
 {
     scroll,
     @fixed,
-    local,
-    initial,
-    inherit
+    local
 }

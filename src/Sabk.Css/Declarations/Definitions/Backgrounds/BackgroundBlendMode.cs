@@ -5,7 +5,7 @@ using Sabk.Css.Values.Constants.Backgrounds;
 
 namespace Sabk.Css.Declarations.Definitions.Backgrounds;
 
-public class BackgroundBlendMode : Declaration, Accept<BackgroundBlendModeValues>
+public class BackgroundBlendMode : Declaration, Accept<BackgroundBlendModeValues>, AcceptNormal
 {
     public BackgroundBlendMode() : base(CssProperties.background_blend_mode)
     {
@@ -14,5 +14,10 @@ public class BackgroundBlendMode : Declaration, Accept<BackgroundBlendModeValues
     public Declaration SetValue(BackgroundBlendModeValues value)
     {
         return SetValueBase(value.ToString());
+    }
+
+    public Declaration SetNormal()
+    {
+        return SetNormalBase();
     }
 }

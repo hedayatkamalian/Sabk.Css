@@ -6,5 +6,4 @@ public interface AcceptInitials
 {
     Declaration SetInitial();
     Declaration SetInherit();
-    Declaration SetNormal();
 }

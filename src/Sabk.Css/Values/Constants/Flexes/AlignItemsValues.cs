@@ -26,9 +26,5 @@ public enum AlignItemsValues
     legacy__left,
     legacy__center,
 
-    revert,
-    revert__layer,
-    unset,
-
     overflow_alignment
 }

@@ -1,3 +1,4 @@
+using Sabk.Css.Base;
 using Sabk.Css.Values.Constants.Borders;
 using Sabk.Css.Values.Mixed;
 
@@ -18,10 +19,39 @@ public class DeclarationTests
     }
 
     [Fact]
-    public void Shorthands_Should_Render_SetNormal()
+    public void SetNormal_Should_Has_Correct_Output_On_Properties_That_Accept_Normal()
     {
-        AllDeclarations.Font.SetNormal().ToString().ShouldBe("font : normal;");
-        AllDeclarations.Margin.SetNormal().ToString().ShouldBe("margin : normal;");
+        AllDeclarations.FontStyle.SetNormal().ToString().ShouldBe("font-style : normal;");
+        AllDeclarations.FontVariant.SetNormal().ToString().ShouldBe("font-variant : normal;");
+        AllDeclarations.FontWeight.SetNormal().ToString().ShouldBe("font-weight : normal;");
+        AllDeclarations.LetterSpacing.SetNormal().ToString().ShouldBe("letter-spacing : normal;");
+        AllDeclarations.LineHeight.SetNormal().SetImportant().ToString().ShouldBe("line-height : normal !important;");
+        AllDeclarations.WhiteSpace.SetNormal().ToString().ShouldBe("white-space : normal;");
+        AllDeclarations.Content.SetNormal().ToString().ShouldBe("content : normal;");
+        AllDeclarations.MixBlendMode.SetNormal().ToString().ShouldBe("mix-blend-mode : normal;");
+        AllDeclarations.BackgroundBlendMode.SetNormal().ToString().ShouldBe("background-blend-mode : normal;");
+        AllDeclarations.AlignItems.SetNormal().ToString().ShouldBe("align-items : normal;");
+        AllDeclarations.JustifyItems.SetNormal().ToString().ShouldBe("justify-items : normal;");
+        AllDeclarations.JustifyContent.SetNormal().ToString().ShouldBe("justify-content : normal;");
+        AllDeclarations.Gap.SetNormal().ToString().ShouldBe("gap : normal;");
+    }
+
+    [Fact]
+    public void SetValue_After_SetNormal_Should_Replace_It()
+    {
+        var lineHeight = AllDeclarations.LineHeight;
+        lineHeight.SetNormal();
+        lineHeight.SetValue(NumeralValue.Make(1.5));
+        lineHeight.ToString().ShouldBe("line-height : 1.5;");
+    }
+
+    [Fact]
+    public void SetNormal_Should_Exist_Only_On_Properties_That_Accept_Normal()
+    {
+        typeof(Declaration).GetMethod("SetNormal").ShouldBeNull();
+        typeof(Margin).GetMethod("SetNormal").ShouldBeNull();
+        typeof(Font).GetMethod("SetNormal").ShouldBeNull();
+        typeof(Sabk.Css.Base.Interfaces.AcceptInitials).GetMethod("SetNormal").ShouldBeNull();
     }
 
     [Fact]
@@ -105,5 +135,29 @@ public class DeclarationTests
     public void SetVar_With_Fallback_Should_Has_Correct_Output()
     {
         AllDeclarations.Color.SetVar(new VarValue("brand", new RgbColorValue("ff0000"))).ToString().ShouldBe("color : var(--brand, #ff0000);");
+    }
+
+    [Theory]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Flexes.AlignItemsValues), "revert")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Flexes.AlignItemsValues), "revert__layer")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Flexes.AlignItemsValues), "unset")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Flexes.JustifyItemsValues), "revert")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Flexes.JustifyItemsValues), "revert__layer")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Flexes.JustifyItemsValues), "unset")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Sizes.WidthValues), "revert")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Sizes.WidthValues), "revert_layer")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Sizes.WidthValues), "unset")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Sizes.HeightValues), "revert")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Sizes.HeightValues), "revert_layer")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Sizes.HeightValues), "unset")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Texts.Aligns.TextAlignValues), "initial")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Texts.Aligns.TextAlignValues), "inherit")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Texts.Directions.TextDirectionValues), "initial")]
+    [InlineData(typeof(Sabk.Css.Values.Constants.Texts.Directions.TextDirectionValues), "inherit")]
+    [InlineData(typeof(BackgroundAttachmentValues), "initial")]
+    [InlineData(typeof(BackgroundAttachmentValues), "inherit")]
+    public void Value_Enums_Should_Not_Contain_Css_Wide_Keywords(Type enumType, string keyword)
+    {
+        Enum.GetNames(enumType).ShouldNotContain(keyword);
     }
 }
