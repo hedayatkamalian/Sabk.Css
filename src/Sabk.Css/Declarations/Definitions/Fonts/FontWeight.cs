@@ -6,7 +6,7 @@ using Sabk.Css.Values.Types;
 
 namespace Sabk.Css.Declarations.Definitions.Fonts;
 
-public class FontWeight : Declaration, Accept<FontWeightValues>
+public class FontWeight : Declaration, Accept<FontWeightValues>, AcceptNormal
 {
     public FontWeight() : base(CssProperties.font_weight)
     {
@@ -16,5 +16,10 @@ public class FontWeight : Declaration, Accept<FontWeightValues>
     {
         Value = new SimpleValue(value.ToString().Replace("_", ""));
         return this;
+    }
+
+    public Declaration SetNormal()
+    {
+        return SetNormalBase();
     }
 }

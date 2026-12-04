@@ -3,7 +3,5 @@
 public enum TextDirectionValues
 {
     ltr,
-    rtl,
-    initial,
-    inherit
+    rtl
 }

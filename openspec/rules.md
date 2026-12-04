@@ -91,7 +91,7 @@ src/Sabk.Css/
 │   ├── Enums/                    CssProperties, LengthUnits, AngleUnits, TimeUnits,
 │   │                             ResolutionUnits, SelectorType, SelectorCombinatorTypes,
 │   │                             AttributeMatchTypes, AttributeCaseTypes
-│   ├── Interfaces/               Accept<T>, AcceptFirstOrBoth<T1,T2>, AcceptInitials
+│   ├── Interfaces/               Accept<T>, AcceptFirstOrBoth<T1,T2>, AcceptInitials, AcceptNormal
 │   └── Pseudo/                   pseudo-classes, pseudo-elements and their enums
 ├── Declarations/                 Sabk.Css.Declarations
 │   ├── AllDeclarations.cs        static registry: one property per CSS declaration
@@ -106,7 +106,7 @@ src/Sabk.Css/
     └── Types/                    SimpleValue, NumeralValue, NumeralLengthValue, PercentValue,
                                   RgbColorValue, FontFamilyValue, FunctionValue<T>, DoubleValue,
                                   DimensionValue<TUnit> (AngleValue, TimeValue, ResolutionValue),
-                                  FlexValue, MathValue, VarValue, ValueList
+                                  FlexValue, MathValue, VarValue, EnvValue, AttrValue, ValueList
 
 test/Sabk.Css.Tests/
 ├── GlobalUsings.cs
@@ -126,7 +126,8 @@ test/Sabk.Css.Tests/
 - It exposes `SetValue(...)` overloads only for the value kinds that are valid for that property. Each typed overload is backed by an `Accept<T>` (or `AcceptFirstOrBoth<T1,T2>`) interface on the class.
 - `SetValue` returns `Declaration` so calls can be chained (`.SetValue(...).SetImportant()`). Shorthands return their own type.
 - Values are stored only through the protected `SetValueBase(...)` helpers. Do not assign `Value` directly except inside a shorthand's render step.
-- Every declaration gets `SetInitial()`, `SetInherit()`, `SetUnset()`, `SetRevert()`, `SetRevertLayer()`, `SetNormal()`, `SetVar(...)` and `SetImportant()` from `Declaration`; do not re-implement them.
+- Every declaration gets `SetInitial()`, `SetInherit()`, `SetUnset()`, `SetRevert()`, `SetRevertLayer()`, `SetVar(...)` and `SetImportant()` from `Declaration`; do not re-implement them.
+- `normal` is not CSS-wide: only a property that accepts `normal` implements `AcceptNormal` with a `public Declaration SetNormal()` that returns `SetNormalBase()` (see `LineHeight`, `FontWeight`, `Gap`).
 
 Reuse the shared intermediate bases instead of duplicating overloads:
 
@@ -151,8 +152,8 @@ If a new property fits one of these, its class should be a constructor-only subc
 - Every value is a `ValueBase` with `Value()` returning the exact CSS text.
 - Pick the most specific existing type: `NumeralLengthValue` (number + `LengthUnits`), `PercentValue`, `NumeralValue` (unitless), `RgbColorValue`, `FontFamilyValue`, `FunctionValue<TEnum>`, `DoubleValue`, `SimpleValue` (raw text).
 - Other units: `AngleValue` (`deg`…), `TimeValue` (`s`, `ms`), `ResolutionValue` (`dpi`…), all `DimensionValue<TUnit>` with a unit enum in `Base/Enums`; `FlexValue` (`fr`).
-- Expressions and lists: `MathValue` (`calc`, `min`, `max`, `clamp`), `VarValue` (`var(--x[, fallback])`), `ValueList.Comma/Space` for multi-value properties.
-- CSS-wide keywords (`initial`, `inherit`, `unset`, `revert`, `revert-layer`) and `var()` are set through `Declaration` (`SetUnset()`, `SetVar(...)`, …); do not add them to keyword enums.
+- Expressions and lists: `MathValue` (`calc`, `min`, `max`, `clamp`, `round`, `mod`, `abs`), `VarValue` (`var(--x[, fallback])`), `EnvValue` (`env(name[, fallback])`), `AttrValue` (`attr(name[ type][, fallback])`), `ValueList.Comma/Space` for multi-value properties.
+- CSS-wide keywords (`initial`, `inherit`, `unset`, `revert`, `revert-layer`) and `var()` are set through `Declaration` (`SetUnset()`, `SetVar(...)`, …); keyword enums must not contain them, and `normal` is set through `AcceptNormal.SetNormal()` (§6.1).
 - New members of an existing enum are **appended**, so the numeric value of existing members never changes.
 - `FunctionValue` renders `_` in function names as `-` (`linear_gradient` → `linear-gradient`).
 - A value that may be one of several kinds is a `MixedValue` subclass in `Values/Mixed`, with one constructor per accepted kind.

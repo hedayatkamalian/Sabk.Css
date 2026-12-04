@@ -5,7 +5,5 @@ public enum TextAlignValues
     left,
     right,
     center,
-    justify,
-    initial,
-    inherit
+    justify
 }
