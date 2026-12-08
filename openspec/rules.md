@@ -95,9 +95,10 @@ src/Sabk.Css/
 │   └── Pseudo/                   pseudo-classes, pseudo-elements and their enums
 ├── Declarations/                 Sabk.Css.Declarations
 │   ├── AllDeclarations.cs        static registry: one property per CSS declaration
-│   ├── Definitions/<Group>/      longhand properties (Backgrounds, Borders, Color, Display,
-│   │                             Flexes, Fonts, General, Lists, Margins, Paddings,
-│   │                             Positions, Sizes, Texts/<Sub>)
+│   ├── Definitions/<Group>/      longhand properties (Animations, Backgrounds, Borders, Color,
+│   │                             Display, Flexes, Fonts, General, Grids, Interaction, Lists,
+│   │                             Margins, Outlines, Paddings, Positions, Sizes, Texts/<Sub>,
+│   │                             Transitions)
 │   └── Shorthands/               Background, Font, Margin, Padding, Borders/…
 └── Values/                       Sabk.Css.Values
     ├── Constants/<Group>/        keyword enums: <Property>Values (e.g. DisplayValues)
@@ -138,6 +139,11 @@ Reuse the shared intermediate bases instead of duplicating overloads:
 | `BorderXWidth`, `BorderXStyle`, `BorderXRadius` | per-side border longhands |
 | `FourDirectionShortHand` | 1–4 value box shorthands (`margin`, `padding`) |
 | `Transform(CssProperties)` | vendor-prefixed variants (`WebkitTransform`) |
+| `TimeListDeclaration` | comma-separated `<time>` lists (`transition-duration/-delay`, `animation-duration/-delay`); pass `allowNegative: false` for durations |
+| `TimingFunctionDeclaration` | easing keyword lists (`transition-timing-function`, `animation-timing-function`) |
+| `GridLineDeclaration` | grid line placement (`grid-row-start/-end`, `grid-column-start/-end`) |
+
+Shared validation and comma-list building for declarations lives in the internal `DeclarationValues` helper (`Declarations/Definitions/General`); use it instead of re-implementing range, identifier or list checks.
 
 If a new property fits one of these, its class should be a constructor-only subclass (see `LetterSpacing`, `MarginTop`, `BorderTopWidth`).
 
@@ -276,7 +282,7 @@ If you are unsure which category a change belongs to, treat it as non-trivial an
 - Location mirrors the library: `Declarations/<Group>Tests.cs`, `Values/…`, `Rules/RuleTests.cs`, `Selectors/SelectorTests.cs`, `Base/…`.
 - Namespace: `Sabk.Css.Tests.<Folder>`; common namespaces are in `GlobalUsings.cs` — add to it only when a namespace is used across many test files.
 - Naming: `<Subject>_Should_Has_Correct_Output` (or a descriptive `<Subject>_<Condition>_Should_<Result>`), matching the existing style.
-- Each test asserts the **exact** emitted string, including `!important`, separators and newlines.
+- Each test asserts the **exact** emitted string, including `!important`, separators and newlines. Write expected newlines as `Environment.NewLine` (for example `"a\r\n{\r\n}".Replace("\r\n", Environment.NewLine)`), never as a bare `\r\n` or `\n`, so tests pass on every OS. CI runs them on `windows-latest` and `ubuntu-latest`.
 - Every standard or non-trivial change must add tests for each new or modified declaration/value, covering every `SetValue` overload and every keyword whose name contains `_` or `__`. Bug fixes must add a test that fails before the fix.
 - A change is not complete — and a spec cannot be archived — while required tests are missing or any test fails.
 
@@ -286,13 +292,11 @@ If you are unsure which category a change belongs to, treat it as non-trivial an
 These exist in the codebase today. **Do not "fix" them silently as a side effect of other work** — most are public API or output changes and therefore non-trivial (§9.1). Raise them, and fix them only in a dedicated, approved change.
 
 **Legacy names (keep as-is; they are public API / namespaces):**
-`IPseudo` living in `IPseudoClass.cs`, `ZIndex` declaration living in `Values/Constants/Displays` (namespace `Sabk.Css.Values.Constants.Displays`) instead of `Declarations/Definitions`.
+`IPseudo` living in `IPseudoClass.cs`.
 New type names use correct spelling.
 
 **Known defects / debt:**
-- Tests expect `\r\n` while the library emits `Environment.NewLine`; they pass only on Windows, so CI runs on `windows-latest`.
-- `BorderRadius.Set(PercentValue topLeft, PercentValue topRight)` uses `topRight` twice.
-- `RgbColorValue` does not reject invalid input; it appends `" invalid !"` to the output.
+- None at the moment.
 
 When a known issue is fixed, remove it from this list in the same change.
 

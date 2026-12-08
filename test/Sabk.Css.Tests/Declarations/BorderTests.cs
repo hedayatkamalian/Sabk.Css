@@ -380,5 +380,12 @@ public class BorderTests
 
     }
 
+    [Fact]
+    public void BorderRadius_With_Two_Percent_Values_Should_Keep_Order()
+    {
+        AllDeclarations.BorderRadius.Set(PercentValue.Make(10), PercentValue.Make(20)).ToString()
+            .ShouldBe("border-radius : 10% 20%;");
+    }
+
 
 }

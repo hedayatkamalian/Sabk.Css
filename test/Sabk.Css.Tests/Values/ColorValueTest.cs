@@ -20,16 +20,26 @@ public class ColorValueTest
     }
 
     [Theory]
-    [InlineData("ff00xx", "#ff00xx invalid !")]
-    [InlineData("#99aaa", "#99aaa invalid !")]
-    [InlineData("#99aaaaa", "#99aaaaa invalid !")]
-    [InlineData("#ff", "#ff invalid !")]
-    [InlineData("fff\n", "#fff\n invalid !")]
-    public void Should_Show_Invalid_Inputs(string input, string desire)
+    [InlineData("ff00xx")]
+    [InlineData("#99aaa")]
+    [InlineData("#99aaaaa")]
+    [InlineData("#ff")]
+    [InlineData("fff\n")]
+    public void Invalid_Hex_String_Should_Throw(string input)
     {
-        var color = new RgbColorValue(input);
+        Should.Throw<ArgumentException>(() => new RgbColorValue(input));
+    }
 
-        color.Value().ShouldBe(desire);
+    [Fact]
+    public void Null_Hex_String_Should_Throw()
+    {
+        Should.Throw<ArgumentNullException>(() => new RgbColorValue(null!));
+    }
+
+    [Fact]
+    public void Color_With_Invalid_Hex_String_Should_Throw()
+    {
+        Should.Throw<ArgumentException>(() => AllDeclarations.Color.SetValue("zz"));
     }
 
     [Theory]

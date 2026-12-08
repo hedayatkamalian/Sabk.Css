@@ -67,4 +67,38 @@ public class SizeTests
         width.SetValue(new NumeralLengthValue(100, LengthUnits.pt));
         width.ToString().ShouldBe("min-width : 100pt;");
     }
+
+    [Fact]
+    public void AspectRatio_Should_Has_Correct_Output()
+    {
+        var aspectRatio = new AspectRatio();
+
+        aspectRatio.SetValue(NumeralValue.Make(1.5));
+        aspectRatio.ToString().ShouldBe("aspect-ratio : 1.5;");
+
+        aspectRatio.SetValue(NumeralValue.Make(16), NumeralValue.Make(9));
+        aspectRatio.ToString().ShouldBe("aspect-ratio : 16 / 9;");
+
+        aspectRatio.SetAuto();
+        aspectRatio.ToString().ShouldBe("aspect-ratio : auto;");
+
+        aspectRatio.SetAuto(NumeralValue.Make(4), NumeralValue.Make(3));
+        aspectRatio.ToString().ShouldBe("aspect-ratio : auto 4 / 3;");
+    }
+
+    [Fact]
+    public void AspectRatio_NonPositive_Should_Throw()
+    {
+        Should.Throw<ArgumentOutOfRangeException>(() => new AspectRatio().SetValue(NumeralValue.Make(0)));
+        Should.Throw<ArgumentOutOfRangeException>(() => new AspectRatio().SetValue(NumeralValue.Make(16), NumeralValue.Make(-9)));
+    }
+
+    [Theory]
+    [InlineData(double.NaN)]
+    [InlineData(double.NegativeInfinity)]
+    public void AspectRatio_NonFinite_Should_Throw(double value)
+    {
+        Should.Throw<ArgumentOutOfRangeException>(() => new AspectRatio().SetValue(NumeralValue.Make(value)));
+        Should.Throw<ArgumentOutOfRangeException>(() => new AspectRatio().SetAuto(NumeralValue.Make(1), NumeralValue.Make(value)));
+    }
 }

@@ -19,14 +19,14 @@ public class RuleTests
     public void Empty_Rule_Should_Has_Correct_Output()
     {
         var rule = new Rule(Selector.Id("mydiv"));
-        rule.ToString().ShouldBe("#mydiv\r\n{\r\n}");
+        rule.ToString().ShouldBe("#mydiv\r\n{\r\n}".Replace("\r\n", Environment.NewLine));
     }
 
     [Fact]
     public void Rule_With_All_Selector_Type_Should_Not_Have_Name()
     {
         var rule = new Rule(new Selector("mydiv", SelectorType.All));
-        rule.ToString().ShouldBe("*\r\n{\r\n}");
+        rule.ToString().ShouldBe("*\r\n{\r\n}".Replace("\r\n", Environment.NewLine));
     }
 
     [Fact]
@@ -34,7 +34,7 @@ public class RuleTests
     {
         var rule = new Rule(Selector.Id("mydiv"));
         rule.AddDeclaration(AllDeclarations.Color.SetValue(CssColorValues.orange));
-        rule.ToString().ShouldBe("#mydiv\r\n{\r\ncolor : orange;\r\n}");
+        rule.ToString().ShouldBe("#mydiv\r\n{\r\ncolor : orange;\r\n}".Replace("\r\n", Environment.NewLine));
     }
 
     [Fact]
@@ -42,7 +42,7 @@ public class RuleTests
     {
         var rule = new Rule(Selector.Class("bigbox").SetPseudoClass(new SimplePseudoClass(SimplePseudoClassTypes.active)));
         rule.AddDeclaration(AllDeclarations.Color.SetValue(CssColorValues.gray));
-        rule.ToString().ShouldBe(".bigbox:active\r\n{\r\ncolor : gray;\r\n}");
+        rule.ToString().ShouldBe(".bigbox:active\r\n{\r\ncolor : gray;\r\n}".Replace("\r\n", Environment.NewLine));
     }
 
     [Fact]
@@ -59,7 +59,7 @@ public class RuleTests
         var rule = new Rule().AddSelector(firstSelector).AddSelector(secondSelector);
         rule.AddDeclaration(AllDeclarations.Color.SetValue(CssColorValues.gray));
         var t = rule.ToString();
-        rule.ToString().ShouldBe(".bigbox:active > div::before\r\n{\r\ncolor : gray;\r\n}");
+        rule.ToString().ShouldBe(".bigbox:active > div::before\r\n{\r\ncolor : gray;\r\n}".Replace("\r\n", Environment.NewLine));
     }
 
 }

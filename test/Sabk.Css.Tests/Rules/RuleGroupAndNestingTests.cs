@@ -1,4 +1,4 @@
-using Sabk.Css.Base;
+﻿using Sabk.Css.Base;
 using Sabk.Css.Base.Pseudo.Classes;
 using Sabk.Css.Base.Pseudo.Enums.Classes;
 
@@ -13,21 +13,21 @@ public class RuleGroupAndNestingTests
             .AddGroup(Selector.Tag("h2"))
             .AddGroup(Selector.Class("title").SetCombinator(SelectorCombinatorTypes.child), Selector.Tag("span"));
 
-        rule.ToString().ShouldBe("h1, h2, .title > span\r\n{\r\ncolor : red;\r\n}");
+        rule.ToString().ShouldBe("h1, h2, .title > span\r\n{\r\ncolor : red;\r\n}".Replace("\r\n", Environment.NewLine));
     }
 
     [Fact]
     public void Rule_With_Only_Groups_Should_Not_Start_With_Comma()
     {
         var rule = new Rule().AddGroup(Selector.Tag("h1")).AddGroup(Selector.Tag("h2"));
-        rule.ToString().ShouldBe("h1, h2\r\n{\r\n}");
+        rule.ToString().ShouldBe("h1, h2\r\n{\r\n}".Replace("\r\n", Environment.NewLine));
     }
 
     [Fact]
     public void Rule_Without_Groups_Should_Keep_Concatenated_Selectors()
     {
         var rule = new Rule(new[] { Selector.Tag("div").SetCombinator(SelectorCombinatorTypes.child), Selector.Tag("p") }, new List<Declaration>());
-        rule.ToString().ShouldBe("div > p\r\n{\r\n}");
+        rule.ToString().ShouldBe("div > p\r\n{\r\n}".Replace("\r\n", Environment.NewLine));
     }
 
     [Fact]
@@ -49,7 +49,7 @@ public class RuleGroupAndNestingTests
             .AddNestedRule(child)
             .AddNestedRule(new Rule());
 
-        rule.ToString().ShouldBe(".button\r\n{\r\ncolor : red;\r\n&:hover\r\n{\r\ncolor : blue;\r\n}\r\n.icon\r\n{\r\n}\r\n}");
+        rule.ToString().ShouldBe(".button\r\n{\r\ncolor : red;\r\n&:hover\r\n{\r\ncolor : blue;\r\n}\r\n.icon\r\n{\r\n}\r\n}".Replace("\r\n", Environment.NewLine));
     }
 
     [Fact]

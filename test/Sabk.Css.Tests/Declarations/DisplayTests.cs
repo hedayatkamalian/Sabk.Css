@@ -1,4 +1,5 @@
 ﻿using Sabk.Css.Declarations.Definitions.Display;
+using Sabk.Css.Declarations.Definitions.Positions;
 using Sabk.Css.Values.Constants.Displays;
 
 namespace Sabk.Css.Tests.Declarations;
@@ -109,6 +110,8 @@ public class DisplayTests
         zIndex.SetValue(new NumeralValue(-4));
         zIndex.ToString().ShouldBe("z-index : -4;");
 
+        AllDeclarations.ZIndex.SetValue(NumeralValue.Make(10)).ToString().ShouldBe("z-index : 10;");
+
     }
 
     [Fact]
@@ -120,4 +123,15 @@ public class DisplayTests
         blendMode.ToString().ShouldBe("mix-blend-mode : color-burn;");
     }
 
+    [Fact]
+    public void Visibility_Should_Has_Correct_Output()
+    {
+        var visibility = new Visibility();
+
+        visibility.SetValue(VisibilityValues.hidden);
+        visibility.ToString().ShouldBe("visibility : hidden;");
+
+        visibility.SetValue(VisibilityValues.collapse);
+        visibility.ToString().ShouldBe("visibility : collapse;");
+    }
 }

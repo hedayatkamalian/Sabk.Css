@@ -2,7 +2,7 @@
 using Sabk.Css.Base.Interfaces;
 using Sabk.Css.Values.Types;
 
-namespace Sabk.Css.Values.Constants.Displays;
+namespace Sabk.Css.Declarations.Definitions.Positions;
 
 public class ZIndex : Declaration, Accept<NumeralValue>
 {
