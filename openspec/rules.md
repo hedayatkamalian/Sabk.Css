@@ -95,9 +95,10 @@ src/Sabk.Css/
 │   └── Pseudo/                   pseudo-classes, pseudo-elements and their enums
 ├── Declarations/                 Sabk.Css.Declarations
 │   ├── AllDeclarations.cs        static registry: one property per CSS declaration
-│   ├── Definitions/<Group>/      longhand properties (Backgrounds, Borders, Color, Display,
-│   │                             Flexes, Fonts, General, Lists, Margins, Paddings,
-│   │                             Positions, Sizes, Texts/<Sub>)
+│   ├── Definitions/<Group>/      longhand properties (Animations, Backgrounds, Borders, Color,
+│   │                             Display, Flexes, Fonts, General, Grids, Interaction, Lists,
+│   │                             Margins, Outlines, Paddings, Positions, Sizes, Texts/<Sub>,
+│   │                             Transitions)
 │   └── Shorthands/               Background, Font, Margin, Padding, Borders/…
 └── Values/                       Sabk.Css.Values
     ├── Constants/<Group>/        keyword enums: <Property>Values (e.g. DisplayValues)
@@ -138,6 +139,11 @@ Reuse the shared intermediate bases instead of duplicating overloads:
 | `BorderXWidth`, `BorderXStyle`, `BorderXRadius` | per-side border longhands |
 | `FourDirectionShortHand` | 1–4 value box shorthands (`margin`, `padding`) |
 | `Transform(CssProperties)` | vendor-prefixed variants (`WebkitTransform`) |
+| `TimeListDeclaration` | comma-separated `<time>` lists (`transition-duration/-delay`, `animation-duration/-delay`); pass `allowNegative: false` for durations |
+| `TimingFunctionDeclaration` | easing keyword lists (`transition-timing-function`, `animation-timing-function`) |
+| `GridLineDeclaration` | grid line placement (`grid-row-start/-end`, `grid-column-start/-end`) |
+
+Shared validation and comma-list building for declarations lives in the internal `DeclarationValues` helper (`Declarations/Definitions/General`); use it instead of re-implementing range, identifier or list checks.
 
 If a new property fits one of these, its class should be a constructor-only subclass (see `LetterSpacing`, `MarginTop`, `BorderTopWidth`).
 

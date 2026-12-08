@@ -120,4 +120,15 @@ public class DisplayTests
         blendMode.ToString().ShouldBe("mix-blend-mode : color-burn;");
     }
 
+    [Fact]
+    public void Visibility_Should_Has_Correct_Output()
+    {
+        var visibility = new Visibility();
+
+        visibility.SetValue(VisibilityValues.hidden);
+        visibility.ToString().ShouldBe("visibility : hidden;");
+
+        visibility.SetValue(VisibilityValues.collapse);
+        visibility.ToString().ShouldBe("visibility : collapse;");
+    }
 }

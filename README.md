@@ -148,6 +148,36 @@ color : blue;
 
 Other pseudo-classes and pseudo-elements: `StringPseudoClass` (`:lang(fa)`, `:dir(rtl)`), `SelectorListPseudoClass` (`:is()`, `:where()`, `:has()`, `:not()`, `:host()`, `:host-context()`), `NthPseudoClass` (`an+b`, `odd`, `even`, `of S`), and `FunctionalPseudoElement` (`::part()`, `::slotted()`, `::highlight()`, `::cue()`, `::view-transition-*()`).
 
+### Layout, animation and interaction
+
+```csharp
+var card = new Rule(Selector.Class("card"))
+    .AddDeclaration(AllDeclarations.FlexGrow.SetValue(NumeralValue.Make(1)))
+    .AddDeclaration(AllDeclarations.AlignSelf.SetValue(AlignSelfValues.safe__center))
+    .AddDeclaration(AllDeclarations.GridColumnEnd.SetSpan(2))
+    .AddDeclaration(AllDeclarations.AspectRatio.SetValue(NumeralValue.Make(16), NumeralValue.Make(9)))
+    .AddDeclaration(AllDeclarations.TransitionProperty.SetValue(CssProperties.opacity, CssProperties.transform))
+    .AddDeclaration(AllDeclarations.TransitionDuration.SetValue(TimeValue.Milliseconds(200), TimeValue.Seconds(1)))
+    .AddDeclaration(AllDeclarations.AnimationName.SetValue("fade-in"))
+    .AddDeclaration(AllDeclarations.Cursor.SetValue(CursorValues.pointer));
+```
+
+```css
+.card
+{
+flex-grow : 1;
+align-self : safe center;
+grid-column-end : span 2;
+aspect-ratio : 16 / 9;
+transition-property : opacity, transform;
+transition-duration : 200ms, 1s;
+animation-name : fade-in;
+cursor : pointer;
+}
+```
+
+Other longhands in this group: `flex-shrink`, `flex-basis`, `order`, `align-content`, `justify-self`, `row-gap`, `column-gap`, `grid-auto-flow`, `grid-row-start`/`-end`, `grid-column-start`, `transition-delay`, `transition-timing-function`, `transition-behavior`, `animation-duration`, `animation-delay`, `animation-timing-function`, `animation-iteration-count`, `animation-direction`, `animation-fill-mode`, `animation-play-state`, `animation-composition`, `animation-timeline`, `outline-color`, `outline-style`, `outline-width`, `outline-offset` and `visibility`. Transition and animation longhands accept a comma-separated list through their `params` overloads. Easing functions (`cubic-bezier()`, `steps()`, `linear()`) are not supported yet; only the easing keywords are.
+
 ### Keyword naming
 
 Enum members map to CSS keywords mechanically:
