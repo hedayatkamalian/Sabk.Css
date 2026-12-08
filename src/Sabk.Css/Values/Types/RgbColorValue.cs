@@ -25,15 +25,17 @@ public class RgbColorValue : ValueBase
 
     public void ValidateRGB(string rgbString)
     {
-        _colorCode = rgbString.Replace("#", "");
-
-        var match = Regex.Match(rgbString, pattern);
-
-        if (!match.Success)
+        if (rgbString is null)
         {
-            _colorCode += " invalid !";
+            throw new ArgumentNullException(nameof(rgbString));
         }
 
+        if (!Regex.IsMatch(rgbString, pattern))
+        {
+            throw new ArgumentException($"'{rgbString}' is not a 3, 4, 6 or 8 digit hex color.", nameof(rgbString));
+        }
+
+        _colorCode = rgbString.Replace("#", "");
     }
 
 

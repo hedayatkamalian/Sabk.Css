@@ -59,7 +59,7 @@ opacity : 0.75;
 | `Rule` | One or more selectors plus a list of declarations. `AddGroup(...)` adds a comma-separated selector (`h1, h2`); `AddNestedRule(...)` nests a rule inside the block (CSS nesting). |
 | `Selector` | `Selector.Id`, `Selector.Class`, `Selector.Tag`, `Selector.Attribute`, `Selector.Nesting()` (`&`), or `new Selector(name, SelectorType.All)`. Add compound parts with `AddClass`, `AddId`, `AddAttribute`, any number of pseudo-classes with `AddPseudoClass`, an optional pseudo-element and a combinator (including the column combinator `||`). |
 | `Declaration` | One CSS property and its value. Get a fresh instance from `AllDeclarations` (for example `AllDeclarations.FontSize`) and call `SetValue(...)`. Every declaration also supports `SetInitial()`, `SetInherit()`, `SetUnset()`, `SetRevert()`, `SetRevertLayer()`, `SetVar(...)` and `SetImportant()`; properties that accept `normal` (for example `line-height`, `font-weight`, `gap`) also have `SetNormal()`. |
-| Values | `NumeralLengthValue` (`12px`, `1.5rem`, `2in`, every CSS length unit), `PercentValue` (`50%`), `NumeralValue` (`0.75`), `AngleValue` (`45deg`), `TimeValue` (`200ms`), `ResolutionValue` (`2dppx`), `FlexValue` (`1fr`), `RgbColorValue` (`#ff000a`, `#fff`, `#ff000080`), `FontFamilyValue`, `FunctionValue<TEnum>` (`rotate(45deg)`, `oklch(...)`), `MathValue` (`calc(100% - 2rem)`, `clamp(...)`, `round(up, 17px, 5px)`, `mod(...)`, `abs(...)`), `VarValue` (`var(--gap, 8px)`), `EnvValue` (`env(safe-area-inset-top, 0px)`), `AttrValue` (`attr(data-size type(<length>), 0px)`), `ValueList` (comma- or space-separated), `SimpleValue` (raw text). |
+| Values | `NumeralLengthValue` (`12px`, `1.5rem`, `2in`, every CSS length unit), `PercentValue` (`50%`), `NumeralValue` (`0.75`), `AngleValue` (`45deg`), `TimeValue` (`200ms`), `ResolutionValue` (`2dppx`), `FlexValue` (`1fr`), `RgbColorValue` (`#ff000a`, `#fff`, `#ff000080`; any other string throws `ArgumentException`), `FontFamilyValue`, `FunctionValue<TEnum>` (`rotate(45deg)`, `oklch(...)`), `MathValue` (`calc(100% - 2rem)`, `clamp(...)`, `round(up, 17px, 5px)`, `mod(...)`, `abs(...)`), `VarValue` (`var(--gap, 8px)`), `EnvValue` (`env(safe-area-inset-top, 0px)`), `AttrValue` (`attr(data-size type(<length>), 0px)`), `ValueList` (comma- or space-separated), `SimpleValue` (raw text). |
 
 ### Variables and math
 
@@ -212,7 +212,7 @@ dotnet test Sabk.Css.sln
 dotnet pack src/Sabk.Css/Sabk.Css.csproj -c Release -o artifacts
 ```
 
-The test project targets `net10.0`, so the .NET 10 SDK is required. Tests currently expect Windows line endings (`\r\n`), so run them on Windows.
+The test project targets `net10.0`, so the .NET 10 SDK is required. Tests run on Windows, Linux and macOS.
 
 ## Contributing
 

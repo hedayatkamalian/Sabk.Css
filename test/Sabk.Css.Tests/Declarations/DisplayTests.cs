@@ -1,4 +1,5 @@
 ﻿using Sabk.Css.Declarations.Definitions.Display;
+using Sabk.Css.Declarations.Definitions.Positions;
 using Sabk.Css.Values.Constants.Displays;
 
 namespace Sabk.Css.Tests.Declarations;
@@ -108,6 +109,8 @@ public class DisplayTests
 
         zIndex.SetValue(new NumeralValue(-4));
         zIndex.ToString().ShouldBe("z-index : -4;");
+
+        AllDeclarations.ZIndex.SetValue(NumeralValue.Make(10)).ToString().ShouldBe("z-index : 10;");
 
     }
 

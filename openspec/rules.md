@@ -282,7 +282,7 @@ If you are unsure which category a change belongs to, treat it as non-trivial an
 - Location mirrors the library: `Declarations/<Group>Tests.cs`, `Values/…`, `Rules/RuleTests.cs`, `Selectors/SelectorTests.cs`, `Base/…`.
 - Namespace: `Sabk.Css.Tests.<Folder>`; common namespaces are in `GlobalUsings.cs` — add to it only when a namespace is used across many test files.
 - Naming: `<Subject>_Should_Has_Correct_Output` (or a descriptive `<Subject>_<Condition>_Should_<Result>`), matching the existing style.
-- Each test asserts the **exact** emitted string, including `!important`, separators and newlines.
+- Each test asserts the **exact** emitted string, including `!important`, separators and newlines. Write expected newlines as `Environment.NewLine` (for example `"a\r\n{\r\n}".Replace("\r\n", Environment.NewLine)`), never as a bare `\r\n` or `\n`, so tests pass on every OS. CI runs them on `windows-latest` and `ubuntu-latest`.
 - Every standard or non-trivial change must add tests for each new or modified declaration/value, covering every `SetValue` overload and every keyword whose name contains `_` or `__`. Bug fixes must add a test that fails before the fix.
 - A change is not complete — and a spec cannot be archived — while required tests are missing or any test fails.
 
@@ -292,13 +292,11 @@ If you are unsure which category a change belongs to, treat it as non-trivial an
 These exist in the codebase today. **Do not "fix" them silently as a side effect of other work** — most are public API or output changes and therefore non-trivial (§9.1). Raise them, and fix them only in a dedicated, approved change.
 
 **Legacy names (keep as-is; they are public API / namespaces):**
-`IPseudo` living in `IPseudoClass.cs`, `ZIndex` declaration living in `Values/Constants/Displays` (namespace `Sabk.Css.Values.Constants.Displays`) instead of `Declarations/Definitions`.
+`IPseudo` living in `IPseudoClass.cs`.
 New type names use correct spelling.
 
 **Known defects / debt:**
-- Tests expect `\r\n` while the library emits `Environment.NewLine`; they pass only on Windows, so CI runs on `windows-latest`.
-- `BorderRadius.Set(PercentValue topLeft, PercentValue topRight)` uses `topRight` twice.
-- `RgbColorValue` does not reject invalid input; it appends `" invalid !"` to the output.
+- None at the moment.
 
 When a known issue is fixed, remove it from this list in the same change.
 

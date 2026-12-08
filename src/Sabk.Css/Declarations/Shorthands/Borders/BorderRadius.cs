@@ -30,7 +30,7 @@ public class BorderRadius : ShortHandBase
 
     public BorderRadius Set(PercentValue topLeft, PercentValue topRight)
     {
-        return Set(new ValueBase[] { topRight, topRight });
+        return Set(new ValueBase[] { topLeft, topRight });
     }
 
     public BorderRadius Set(NumeralLengthValue topLeft, NumeralLengthValue topRight, NumeralLengthValue bottomRight)

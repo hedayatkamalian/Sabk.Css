@@ -1,4 +1,4 @@
-using Sabk.Css.Base;
+﻿using Sabk.Css.Base;
 using Sabk.Css.Base.Attributes;
 using Sabk.Css.Base.Pseudo.Classes;
 using Sabk.Css.Base.Pseudo.Elements;
