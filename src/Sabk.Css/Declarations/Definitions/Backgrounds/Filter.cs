@@ -16,4 +16,9 @@ public class Filter : Declaration, Accept<FunctionValue<FilterFunctions>>
     {
         return SetValueBase(value);
     }
+
+    public Declaration SetNone()
+    {
+        return SetValueBase("none");
+    }
 }

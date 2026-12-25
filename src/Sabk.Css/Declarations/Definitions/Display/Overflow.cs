@@ -1,18 +1,18 @@
 ﻿using Sabk.Css.Base;
 using Sabk.Css.Base.Enums;
 using Sabk.Css.Base.Interfaces;
+using Sabk.Css.Declarations.Definitions.General;
 using Sabk.Css.Values.Constants.Displays;
+using Sabk.Css.Values.Types;
 
 namespace Sabk.Css.Declarations.Definitions.Display;
 
-public class Overflow : Declaration, Accept<OverflowValues>
+public class Overflow : OverflowDeclaration, AcceptFirstOrBoth<OverflowValues, OverflowValues>
 {
-    public Overflow() : base(Base.Enums.CssProperties.overflow) { }
+    public Overflow() : base(CssProperties.overflow) { }
 
-    protected Overflow(CssProperties property) : base(property) { }
-
-    public Declaration SetValue(OverflowValues value)
+    public Declaration SetValue(OverflowValues x, OverflowValues y)
     {
-        return SetValueBase(value.ToString());
+        return SetValueBase(ValueList.Space(DeclarationValues.Keyword(x), DeclarationValues.Keyword(y)));
     }
 }

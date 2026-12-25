@@ -142,6 +142,7 @@ Reuse the shared intermediate bases instead of duplicating overloads:
 | `TimeListDeclaration` | comma-separated `<time>` lists (`transition-duration/-delay`, `animation-duration/-delay`); pass `allowNegative: false` for durations |
 | `TimingFunctionDeclaration` | easing keyword lists (`transition-timing-function`, `animation-timing-function`) |
 | `GridLineDeclaration` | grid line placement (`grid-row-start/-end`, `grid-column-start/-end`) |
+| `OverflowDeclaration` | single-value overflow keywords (`overflow-x`, `overflow-y`; `overflow` adds the two-value form) |
 
 Shared validation and comma-list building for declarations lives in the internal `DeclarationValues` helper (`Declarations/Definitions/General`); use it instead of re-implementing range, identifier or list checks.
 

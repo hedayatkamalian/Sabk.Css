@@ -2,7 +2,7 @@
 
 namespace Sabk.Css.Declarations.Definitions.Display;
 
-public class OverflowX : Overflow
+public class OverflowX : OverflowDeclaration
 {
     public OverflowX() : base(CssProperties.overflow_x) { }
 }

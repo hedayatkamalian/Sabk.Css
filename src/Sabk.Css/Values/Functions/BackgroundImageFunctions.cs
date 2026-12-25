@@ -6,5 +6,9 @@ public enum BackgroundImageFunctions
     linear_gradient,
     repeating_linear_gradient,
     radial_gradient,
-    conic_gradient
+    conic_gradient,
+    repeating_radial_gradient,
+    repeating_conic_gradient,
+    image_set,
+    cross_fade
 }

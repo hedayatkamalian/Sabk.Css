@@ -5,5 +5,8 @@ public enum TextAlignValues
     left,
     right,
     center,
-    justify
+    justify,
+    start,
+    end,
+    match_parent
 }
