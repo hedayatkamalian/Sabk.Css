@@ -3,6 +3,7 @@ namespace Sabk.Css.Values.Functions;
 
 public enum FilterFunctions
 {
+    [Obsolete("none is a keyword, not a function: use Filter.SetNone().")]
     none,
     blur,
     brightness,

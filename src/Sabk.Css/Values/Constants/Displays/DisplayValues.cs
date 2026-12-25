@@ -22,5 +22,11 @@ public enum DisplayValues
     table_cell,
     table_column,
     table_row,
-    none
+    none,
+    flow_root,
+    ruby,
+    ruby_base,
+    ruby_text,
+    ruby_base_container,
+    ruby_text_container
 }

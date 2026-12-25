@@ -285,4 +285,53 @@ public class FlexTests
         Should.Throw<ArgumentOutOfRangeException>(() => new FlexGrow().SetValue(NumeralValue.Make(value)));
         Should.Throw<ArgumentOutOfRangeException>(() => new FlexShrink().SetValue(NumeralValue.Make(value)));
     }
+
+    [Theory]
+    [InlineData(JustifyContentValues.start, "justify-content : start;")]
+    [InlineData(JustifyContentValues.end, "justify-content : end;")]
+    [InlineData(JustifyContentValues.left, "justify-content : left;")]
+    [InlineData(JustifyContentValues.right, "justify-content : right;")]
+    [InlineData(JustifyContentValues.stretch, "justify-content : stretch;")]
+    [InlineData(JustifyContentValues.flex_start, "justify-content : flex-start;")]
+    [InlineData(JustifyContentValues.space_evenly, "justify-content : space-evenly;")]
+    [InlineData(JustifyContentValues.safe__center, "justify-content : safe center;")]
+    [InlineData(JustifyContentValues.unsafe__center, "justify-content : unsafe center;")]
+    [InlineData(JustifyContentValues.safe__start, "justify-content : safe start;")]
+    [InlineData(JustifyContentValues.unsafe__start, "justify-content : unsafe start;")]
+    [InlineData(JustifyContentValues.safe__end, "justify-content : safe end;")]
+    [InlineData(JustifyContentValues.unsafe__end, "justify-content : unsafe end;")]
+    [InlineData(JustifyContentValues.safe__flex_start, "justify-content : safe flex-start;")]
+    [InlineData(JustifyContentValues.unsafe__flex_start, "justify-content : unsafe flex-start;")]
+    [InlineData(JustifyContentValues.safe__flex_end, "justify-content : safe flex-end;")]
+    [InlineData(JustifyContentValues.unsafe__flex_end, "justify-content : unsafe flex-end;")]
+    [InlineData(JustifyContentValues.safe__left, "justify-content : safe left;")]
+    [InlineData(JustifyContentValues.unsafe__left, "justify-content : unsafe left;")]
+    [InlineData(JustifyContentValues.safe__right, "justify-content : safe right;")]
+    [InlineData(JustifyContentValues.unsafe__right, "justify-content : unsafe right;")]
+    public void JustifyContent_New_Keywords_Should_Has_Correct_Output(JustifyContentValues value, string expected)
+    {
+        AllDeclarations.JustifyContent.SetValue(value).ToString().ShouldBe(expected);
+    }
+
+    [Fact]
+    public void Gap_Two_Values_Should_Has_Correct_Output()
+    {
+        AllDeclarations.Gap.SetValue(NumeralLengthValue.Pixel(8), NumeralLengthValue.Pixel(16)).ToString().ShouldBe("gap : 8px 16px;");
+        AllDeclarations.Gap.SetValue(NumeralLengthValue.Pixel(8), PercentValue.Make(5)).ToString().ShouldBe("gap : 8px 5%;");
+        AllDeclarations.Gap.SetValue(PercentValue.Make(2), PercentValue.Make(4)).ToString().ShouldBe("gap : 2% 4%;");
+        AllDeclarations.Gap.SetValue(PercentValue.Make(2), NumeralLengthValue.Rem(1)).ToString().ShouldBe("gap : 2% 1rem;");
+    }
+
+    [Fact]
+    public void Gap_Two_Values_With_Null_Should_Throw()
+    {
+        Should.Throw<ArgumentNullException>(() => AllDeclarations.Gap.SetValue((NumeralLengthValue)null!, NumeralLengthValue.Pixel(1)));
+        Should.Throw<ArgumentNullException>(() => AllDeclarations.Gap.SetValue(NumeralLengthValue.Pixel(1), (NumeralLengthValue)null!));
+        Should.Throw<ArgumentNullException>(() => AllDeclarations.Gap.SetValue((NumeralLengthValue)null!, PercentValue.Make(1)));
+        Should.Throw<ArgumentNullException>(() => AllDeclarations.Gap.SetValue(NumeralLengthValue.Pixel(1), (PercentValue)null!));
+        Should.Throw<ArgumentNullException>(() => AllDeclarations.Gap.SetValue((PercentValue)null!, PercentValue.Make(1)));
+        Should.Throw<ArgumentNullException>(() => AllDeclarations.Gap.SetValue(PercentValue.Make(1), (PercentValue)null!));
+        Should.Throw<ArgumentNullException>(() => AllDeclarations.Gap.SetValue((PercentValue)null!, NumeralLengthValue.Pixel(1)));
+        Should.Throw<ArgumentNullException>(() => AllDeclarations.Gap.SetValue(PercentValue.Make(1), (NumeralLengthValue)null!));
+    }
 }

@@ -142,4 +142,23 @@ public class BackgroundTests
         filter.ToString().ShouldBe("filter : blur(34px);");
 
     }
+
+    [Fact]
+    public void Filter_None_Should_Has_Correct_Output()
+    {
+        AllDeclarations.Filter.SetNone().ToString().ShouldBe("filter : none;");
+    }
+
+    [Fact]
+    public void BackgroundImage_New_Functions_Should_Has_Correct_Output()
+    {
+        AllDeclarations.BackgroundImage.SetValue(new FunctionValue<BackgroundImageFunctions>(BackgroundImageFunctions.repeating_radial_gradient, "circle", "red 0 5px", "white 5px 10px")).ToString()
+            .ShouldBe("background-image : repeating-radial-gradient(circle, red 0 5px, white 5px 10px);");
+        AllDeclarations.BackgroundImage.SetValue(new FunctionValue<BackgroundImageFunctions>(BackgroundImageFunctions.repeating_conic_gradient, "red 0 15deg", "white 15deg 30deg")).ToString()
+            .ShouldBe("background-image : repeating-conic-gradient(red 0 15deg, white 15deg 30deg);");
+        AllDeclarations.BackgroundImage.SetValue(new FunctionValue<BackgroundImageFunctions>(BackgroundImageFunctions.image_set, "\"a.png\" 1x", "\"a@2x.png\" 2x")).ToString()
+            .ShouldBe("background-image : image-set(\"a.png\" 1x, \"a@2x.png\" 2x);");
+        AllDeclarations.BackgroundImage.SetValue(new FunctionValue<BackgroundImageFunctions>(BackgroundImageFunctions.cross_fade, "url(a.png) 25%", "url(b.png)")).ToString()
+            .ShouldBe("background-image : cross-fade(url(a.png) 25%, url(b.png));");
+    }
 }

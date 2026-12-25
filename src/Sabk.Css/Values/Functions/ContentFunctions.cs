@@ -4,5 +4,6 @@ public enum ContentFunctions
 {
     counter,
     attr,
-    url
+    url,
+    counters
 }

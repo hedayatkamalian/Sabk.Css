@@ -178,6 +178,20 @@ cursor : pointer;
 
 Other longhands in this group: `flex-shrink`, `flex-basis`, `order`, `align-content`, `justify-self`, `row-gap`, `column-gap`, `grid-auto-flow`, `grid-row-start`/`-end`, `grid-column-start`, `transition-delay`, `transition-timing-function`, `transition-behavior`, `animation-duration`, `animation-delay`, `animation-timing-function`, `animation-iteration-count`, `animation-direction`, `animation-fill-mode`, `animation-play-state`, `animation-composition`, `animation-timeline`, `outline-color`, `outline-style`, `outline-width`, `outline-offset` and `visibility`. Transition and animation longhands accept a comma-separated list through their `params` overloads. Easing functions (`cubic-bezier()`, `steps()`, `linear()`) are not supported yet; only the easing keywords are.
 
+Multi-value forms:
+
+```csharp
+AllDeclarations.Display.SetValue(DisplayOutsideValues.block, DisplayInsideValues.flex);    // display : block flex;
+AllDeclarations.Display.SetListItem(DisplayOutsideValues.inline);                          // display : inline list-item;
+AllDeclarations.Overflow.SetValue(OverflowValues.hidden, OverflowValues.auto);             // overflow : hidden auto;
+AllDeclarations.Gap.SetValue(NumeralLengthValue.Pixel(8), PercentValue.Make(5));           // gap : 8px 5%;
+AllDeclarations.FontWeight.SetValue(NumeralValue.Make(450));                               // font-weight : 450;  (1–1000)
+AllDeclarations.FontStyle.SetOblique(AngleValue.Deg(14));                                  // font-style : oblique 14deg;  (-90deg–90deg)
+AllDeclarations.Filter.SetNone();                                                          // filter : none;
+```
+
+`overflow-x` and `overflow-y` take a single value and have no two-value `SetValue`; they derive from `OverflowDeclaration`, not from `Overflow`. `FilterFunctions.none` is obsolete; use `Filter.SetNone()`.
+
 ### Keyword naming
 
 Enum members map to CSS keywords mechanically:

@@ -134,4 +134,61 @@ public class DisplayTests
         visibility.SetValue(VisibilityValues.collapse);
         visibility.ToString().ShouldBe("visibility : collapse;");
     }
+
+    [Theory]
+    [InlineData(DisplayValues.flow_root, "display : flow-root;")]
+    [InlineData(DisplayValues.ruby, "display : ruby;")]
+    [InlineData(DisplayValues.ruby_base, "display : ruby-base;")]
+    [InlineData(DisplayValues.ruby_text, "display : ruby-text;")]
+    [InlineData(DisplayValues.ruby_base_container, "display : ruby-base-container;")]
+    [InlineData(DisplayValues.ruby_text_container, "display : ruby-text-container;")]
+    public void Display_New_Keywords_Should_Has_Correct_Output(DisplayValues value, string expected)
+    {
+        AllDeclarations.Display.SetValue(value).ToString().ShouldBe(expected);
+    }
+
+    [Fact]
+    public void Display_Two_Keyword_Should_Has_Correct_Output()
+    {
+        AllDeclarations.Display.SetValue(DisplayOutsideValues.block, DisplayInsideValues.flex).ToString().ShouldBe("display : block flex;");
+        AllDeclarations.Display.SetValue(DisplayOutsideValues.inline, DisplayInsideValues.flow_root).ToString().ShouldBe("display : inline flow-root;");
+        AllDeclarations.Display.SetValue(DisplayOutsideValues.run_in, DisplayInsideValues.flow).ToString().ShouldBe("display : run-in flow;");
+        AllDeclarations.Display.SetValue(DisplayOutsideValues.block, DisplayInsideValues.table).ToString().ShouldBe("display : block table;");
+        AllDeclarations.Display.SetValue(DisplayOutsideValues.inline, DisplayInsideValues.grid).ToString().ShouldBe("display : inline grid;");
+        AllDeclarations.Display.SetValue(DisplayOutsideValues.block, DisplayInsideValues.ruby).ToString().ShouldBe("display : block ruby;");
+        AllDeclarations.Display.SetValue(DisplayOutsideValues.run_in).ToString().ShouldBe("display : run-in;");
+    }
+
+    [Fact]
+    public void Display_List_Item_Should_Has_Correct_Output()
+    {
+        AllDeclarations.Display.SetListItem(DisplayOutsideValues.inline).ToString().ShouldBe("display : inline list-item;");
+        AllDeclarations.Display.SetListItem(DisplayOutsideValues.run_in).ToString().ShouldBe("display : run-in list-item;");
+    }
+
+    [Fact]
+    public void Overflow_Two_Values_Should_Has_Correct_Output()
+    {
+        AllDeclarations.Overflow.SetValue(OverflowValues.hidden, OverflowValues.auto).ToString().ShouldBe("overflow : hidden auto;");
+        AllDeclarations.Overflow.SetValue(OverflowValues.clip).ToString().ShouldBe("overflow : clip;");
+    }
+
+    [Fact]
+    public void Overflow_Axis_Properties_Should_Not_Have_Two_Value_Overload()
+    {
+        var twoValues = new[] { typeof(OverflowValues), typeof(OverflowValues) };
+
+        typeof(OverflowX).GetMethod(nameof(Overflow.SetValue), twoValues).ShouldBeNull();
+        typeof(OverflowY).GetMethod(nameof(Overflow.SetValue), twoValues).ShouldBeNull();
+        typeof(Overflow).IsAssignableFrom(typeof(OverflowX)).ShouldBeFalse();
+        typeof(Overflow).IsAssignableFrom(typeof(OverflowY)).ShouldBeFalse();
+        typeof(OverflowDeclaration).IsAssignableFrom(typeof(OverflowX)).ShouldBeTrue();
+    }
+
+    [Fact]
+    public void Content_Counters_Should_Has_Correct_Output()
+    {
+        AllDeclarations.Content.SetValue(new FunctionValue<ContentFunctions>(ContentFunctions.counters, "item", "'.'")).ToString()
+            .ShouldBe("content : counters(item, '.');");
+    }
 }

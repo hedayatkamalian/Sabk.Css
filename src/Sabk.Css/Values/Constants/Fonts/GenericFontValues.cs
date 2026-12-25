@@ -6,5 +6,13 @@ public enum GenericFontValues
     sans_serif,
     cursive,
     fantasy,
-    monospace
+    monospace,
+    system_ui,
+    ui_serif,
+    ui_sans_serif,
+    ui_monospace,
+    ui_rounded,
+    math,
+    emoji,
+    fangsong
 }

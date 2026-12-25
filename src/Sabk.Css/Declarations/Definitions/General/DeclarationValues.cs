@@ -1,5 +1,7 @@
 using Sabk.Css.Base;
+using Sabk.Css.Base.Enums;
 using Sabk.Css.Values.Types;
+using System.Globalization;
 
 namespace Sabk.Css.Declarations.Definitions.General;
 
@@ -97,6 +99,47 @@ internal static class DeclarationValues
         if (double.IsNaN(value.Number) || double.IsInfinity(value.Number))
         {
             throw new ArgumentOutOfRangeException(parameterName, "The value must be a finite number.");
+        }
+
+        return value;
+    }
+
+    internal static NumeralValue InRange(NumeralValue value, double min, double max, string parameterName)
+    {
+        if (value == null)
+        {
+            throw new ArgumentNullException(parameterName);
+        }
+
+        if (double.IsNaN(value.Val) || value.Val < min || value.Val > max)
+        {
+            throw new ArgumentOutOfRangeException(parameterName, string.Format(CultureInfo.InvariantCulture, "The value must be between {0} and {1}.", min, max));
+        }
+
+        return value;
+    }
+
+    internal static AngleValue DegreesInRange(AngleValue value, double minDegrees, double maxDegrees, string parameterName)
+    {
+        if (value == null)
+        {
+            throw new ArgumentNullException(parameterName);
+        }
+
+        var degrees = value.Unit switch
+        {
+            AngleUnits.deg => value.Number,
+            AngleUnits.rad => value.Number * 180 / Math.PI,
+            AngleUnits.grad => value.Number * 0.9,
+            AngleUnits.turn => value.Number * 360,
+            _ => throw new ArgumentOutOfRangeException(parameterName, "Unknown angle unit.")
+        };
+
+        const double tolerance = 1e-9;
+
+        if (double.IsNaN(degrees) || degrees < minDegrees - tolerance || degrees > maxDegrees + tolerance)
+        {
+            throw new ArgumentOutOfRangeException(parameterName, string.Format(CultureInfo.InvariantCulture, "The angle must be between {0}deg and {1}deg.", minDegrees, maxDegrees));
         }
 
         return value;
